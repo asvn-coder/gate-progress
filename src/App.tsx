@@ -116,10 +116,10 @@ export default function App() {
     async function loadAll() {
       try {
         const [metaRes, gaRes, csRes, careerRes] = await Promise.all([
-          fetch('/data/gate2027_meta.json'),
-          fetch('/data/ga_common.json'),
-          fetch('/data/papers/cs.json'),
-          fetch('/data/career_exams.json'),
+          fetch('./data/gate2027_meta.json'),
+          fetch('./data/ga_common.json'),
+          fetch('./data/papers/cs.json'),
+          fetch('./data/career_exams.json'),
         ]);
         if (!metaRes.ok || !gaRes.ok || !csRes.ok || !careerRes.ok) {
           throw new Error('Failed to load one or more GATE 2027 data files.');
