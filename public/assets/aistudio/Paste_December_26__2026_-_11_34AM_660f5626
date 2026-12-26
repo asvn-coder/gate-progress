@@ -1,0 +1,316 @@
+Act as a Senior Frontend Engineer, Data Architect, and UI/UX Designer. Build a complete, responsive, backend-free, installable Progressive Web App (PWA) named "GATE 2027 Prep Hub" designed for ALL 30 GATE 2027 test papers/branches (with CS/IT as the flagship pre-loaded branch backed by verified 2010–2026 PYQ frequency data).
+
+====================================================================
+1. TECH STACK, PWA & NO-BACKEND ARCHITECTURE
+====================================================================
+- Pure HTML, CSS, and modular JavaScript (ES Modules, zero backend, zero paid APIs, deployable directly on GitHub Pages, Netlify, or Vercel).
+- Full PWA Support:
+  * manifest.json (app name, icons, theme color, standalone display mode)
+  * Service Worker with offline-first caching so the full app works without internet after first load
+  * Custom "Install App" button (with iOS "Add to Home Screen" helper instructions)
+  * Fully responsive mobile-first layout (works cleanly on Android, iOS, tablet, and desktop)
+- Persistence & Backup (localStorage only):
+  * Save selected primary branch, optional 2nd paper, exam shift date, daily study hours, completed topics, notes, bookmark tags, study streak, and optional career filter preferences using versioned localStorage keys (so future updates never wipe user progress).
+  * Include "Export Progress (JSON)" & "Import Progress (JSON)" buttons to transfer progress between laptop and phone with zero backend.
+  * Include "Reset Progress" button (with confirmation modal) and "Print / Save Study Plan as PDF" support.
+- UX Essentials: Dark/Light mode toggle, instant global search, multi-facet filter pills, smooth micro-animations, and keyboard-accessible controls.
+- Modular Data Files:
+  * /data/gate2027_meta.json (all 30 papers, schedule, marking scheme, 2-paper rules)
+  * /data/ga_common.json (General Aptitude syllabus + Reasoning YouTube directory)
+  * /data/papers/<code>.json (CS pre-loaded with complete verified Blueprint data; clean pluggable JSON slots for the remaining 29 papers so branch data can be dropped in without touching UI code)
+  * /data/career_exams.json (Tech PSU/Govt + Non-Tech Govt + State Govt exams & overlap tracks)
+
+====================================================================
+2. ALL 30 OFFICIAL GATE 2027 PAPERS (CS/IT FLAGSHIP + ALL BRANCHES)
+====================================================================
+Organizing Institute: IIT Madras (gate2027.iitm.ac.in)
+Support ALL 30 official GATE 2027 test papers in the Branch Selector, pinning CS (Computer Science & Information Technology) as the Flagship / Verified Blueprint option while giving every other branch equal navigation, syllabus view, GA hub, countdown, and tracker support:
+
+1. AE – Aerospace Engineering
+2. AG – Agricultural Engineering
+3. AR – Architecture and Planning (GA 15 + Part A 60 + Part B1 Architecture / B2 Planning 25)
+4. BM – Biomedical Engineering
+5. BT – Biotechnology
+6. CE – Civil Engineering (CE1, CE2)
+7. CH – Chemical Engineering
+8. CS – Computer Science & Information Technology (CS1, CS2, CS3) [FLAGSHIP — VERIFIED 2010–2026 DATA]
+9. CY – Chemistry
+10. DA – Data Science & Artificial Intelligence (DA1, DA2)
+11. EC – Electronics & Communication Engineering (EC1, EC2)
+12. EE – Electrical Engineering
+13. ES – Environmental Science & Engineering
+14. EY – Ecology and Evolution
+15. GE – Geomatics Engineering (GA 15 + Part A 55 + Part B1 Surveying & Mapping / B2 Image Processing & Analysis 30)
+16. GG – Geology & Geophysics (GA 15 + Part A 25 + Part B1 Geology / B2 Geophysics 60)
+17. IN – Instrumentation Engineering
+18. MA – Mathematics
+19. ME – Mechanical Engineering
+20. MN – Mining Engineering
+21. MT – Metallurgical Engineering
+22. NM – Naval Architecture & Marine Engineering
+23. PE – Petroleum Engineering
+24. PH – Physics
+25. PI – Production & Industrial Engineering
+26. RA – Robotics & Automation [NEW IN 2027] (GA 15 + Part A Compulsory 60 + Part B1 Electrical / B2 Mechanical 25)
+27. ST – Statistics
+28. XE – Engineering Sciences (GA 15 + XE0 Engg Maths 15 + any TWO of XE1–XE9 × 35 = 70)
+    * XE1 Fluid Mechanics | XE2 Materials Science | XE3 Solid Mechanics | XE4 Thermodynamics | XE5 Polymer Sci & Engg | XE6 Food Tech | XE7 Atmospheric & Oceanic Sci | XE8 Energy Sci | XE9 Textile Engg & Fibre Science [CONVERTED FROM TF]
+29. XH – Humanities & Social Sciences (GA 15 + XH0 Reasoning & Comprehension 25 + ONE of XH1–XH6 = 60)
+    * XH1 Economics | XH2 English | XH3 Linguistics | XH4 Philosophy | XH5 Psychology | XH6 Sociology
+30. XL – Life Sciences (GA 15 + XL0 Chemistry 25 + any TWO of XL1–XL5 × 30 = 60)
+    * XL1 Biochemistry | XL2 Botany | XL3 Microbiology | XL4 Zoology | XL5 Food Technology
+
+- Optional 2nd Paper Combination: Allow selecting a secondary test paper and automatically deduplicate common sections (e.g., GA and overlapping Maths topics) in the study tracker.
+- Exam Pattern & Negative Marking (Every Paper):
+  * 3 Hours (180 mins), CBT, English, 65 Questions (10 GA + 55 Subject), 100 Marks
+  * Question Types: MCQ, MSQ, NAT (1-mark or 2-mark)
+  * Negative Marking Warning Badge: MCQ only (-1/3 for 1-mark wrong, -2/3 for 2-mark wrong). MSQ & NAT = zero negative marking; NO partial credit in MSQ.
+  * Core Engineering Papers (AE, AG, BM, BT, CE, CH, CS, EC, EE, ES, IN, ME, MN, MT, NM, PE, PI): GA 15 + Engg Maths 13 + Core Subject 72 = 100
+  * Direct Subject Papers (CY, DA, EY, MA, PH, ST): GA 15 + Subject 85 = 100
+- Official Tentative GATE 2027 Exam Schedule (Shift-level Countdown):
+  * 6 Feb 2027 (Sat): FN (9:30 AM–12:30 PM): CS1, MT | AN (2:30 PM–5:30 PM): CS2, ES
+  * 7 Feb 2027 (Sun): FN: CS3, GG, RA | AN: AG, BM, EE, GE, MN, XH
+  * 13 Feb 2027 (Sat): FN: EC1, ST, XE, XL | AN: EC2, ME
+  * 14 Feb 2027 (Sun): FN: AE, AR, DA1, EY, IN, PE | AN: CH, DA2, PI
+  * 20 Feb 2027 (Sat): FN: CE1 | AN: CE2
+  * 21 Feb 2027 (Sun): FN: BT, MA | AN: CY, NM, PH
+  * Results (Tentative): 19 March 2027. Always display "Tentative — confirm on admit card / gate2027.iitm.ac.in".
+- Note Key 2027 Update Alerts inside the UI: Revised syllabi across papers, new RA paper, TF merged as XE9, and for non-CS branches where PYQ frequency PDFs have not yet been supplied, display an honest "Template / Upload Branch PYQ JSON" badge instead of inventing fake stats.
+
+====================================================================
+3. VERIFIED CS (2010–2026) REPEATED TOPICS & PROBABILITY BLUEPRINT
+====================================================================
+Display a dedicated "Source Verification" modal/tab confirming this dataset comes from the audited 17 archival PDFs (2010–2026; 680 pages; 19.8 MB; 13 Text PDFs + 4 Scanned Visual Audits [2010, 2011, 2019, 2020]; 1,300 unique questions; 2013 Booklets A–D deduplicated as 1 set; missing years 2015, 2017, 2021 excluded → denominator = 20 unique sets; General Aptitude appears in 20/20 sets for 15 marks and is tracked separately).
+
+Level Distribution (60 CS Subtopics across 11 Subject Areas):
+- Level 1 – Guaranteed Core (80%–100%, 16–20 sets): 22 subtopics
+- Level 2 – Very High (60%–79%, 12–15 sets): 21 subtopics
+- Level 3 – High-Yield (40%–59%, 8–11 sets): 11 subtopics
+- Level 4 – Moderate (20%–39%, 4–7 sets): 6 subtopics (includes 3 retired + 1 inactive*)
+- Level 5 – Low Frequency (5%–19%, 1–3 sets): 0 subtopics
+- 0% Recent Watchlist (0/8 in 2022–2026): 4 subtopics (3 retired + Complexity Theory Inactive*)
+
+11 Mandatory Recent-Era Hits (8/8 Sets = 100% in 2022–2026: 2022, 2023, 2024 S1/S2, 2025 S1/S2, 2026 S1/S2):
+- #1 Linear Algebra (EM & DM) | #2 Regular Languages (TOC) | #4 C Programming (C & DS) | #5 Instruction Pipelining (COA) | #6 Number Representation (Digital Logic) | #7 CFG/CFL/DCFL/PDA (TOC) | #11 IPv4/IPv6 Subnetting/CIDR/Frag (CN) | #12 TCP Congestion/Flow (CN)* | #13 Virtual Memory/Paging/TLB (OS) | #23 Intermediate Code & Optimizations (Compiler Design) | #26 Processes/Threads/fork() (OS)
+
+Top 7 Rising Subtopics (2022–26 vs 2010–20):
+- Processes, Threads, fork() & Context Switch: 8/8 recent, 70% overall, +50pp
+- Intermediate Code (SSA/Backpatch) & Optimizations: 8/8 recent, 75% overall, +42pp
+- Hashing (Linear/Double Probing & Chaining): 6/8 recent, 50% overall, +42pp
+- SDT, SDD, S-Attributed & L-Attributed Rules: 6/8 recent, 50% overall, +42pp
+- Sorting & Searching: 7/8 recent, 65% overall, +38pp
+- I/O Organization (DMA, Interrupts, Daisy Chain): 6/8 recent, 55% overall, +33pp
+- Contiguous Memory Allocation (Best/First/Worst Fit): 3/8 recent, 20% overall, +30pp
+
+7 Cooling Active Subtopics (Declining Share, Still Appearing):
+- Closure Properties & Chomsky Hierarchy: 3/8 recent, 70% overall, -54pp
+- Main Memory Design (DRAM Refresh & Chip Select): 1/8 recent, 40% overall, -45pp [check 2027 COA trim]
+- Runtime Environments (Activation Records & Heap): 1/8 recent, 35% overall, -37pp
+- SQL Queries (Joins, GROUP BY, HAVING, Subqueries): 4/8 recent, 70% overall, -33pp
+- Process Sync (Semaphores, Mutex, Critical Section): 4/8 recent, 65% overall, -25pp
+- Turing Machines, Decidability & Reductions: 4/8 recent, 65% overall, -25pp
+- Dynamic Programming, Greedy & Divide-and-Conquer: 2/8 recent, 40% overall, -25pp
+
+COMPLETE 60 CS SUBTOPICS MASTER DATASET (Rank | Subject | Subtopic | Hits/20 | Chance % | Level | 2022–26 / 2027 Tag):
+- 1 | EM & DM | Linear Algebra: Eigenvalues, Rank, Det & Systems | 19/20 | 95% | L1 | 8/8 Recent (100%)
+- 2 | TOC | Regular Languages, Regex & Pumping Lemma | 19/20 | 95% | L1 | 8/8 Recent (100%)
+- 3 | OS | CPU Scheduling: FCFS, SJF, SRTF, RR & Priority | 19/20 | 95% | L1 | Active Core
+- 4 | C & DS | C Programming: Pointers, Recursion, Static & Scope | 18/20 | 90% | L1 | 8/8 Recent (100%)
+- 5 | COA | Instruction Pipelining: Speedup, Stalls & Hazards | 18/20 | 90% | L1 | 8/8 Recent (100%)
+- 6 | Digital Logic | Number Representation, 2's Comp & IEEE-754 | 18/20 | 90% | L1 | 8/8 Recent (100%)
+- 7 | TOC | CFG, CFL, DCFL, PDA & Grammar Derivations | 18/20 | 90% | L1 | 8/8 Recent (100%)
+- 8 | DBMS | Functional Dependencies, Keys & Normal Forms | 18/20 | 90% | L1 | Active Core
+- 9 | EM & DM | Probability, Bayes, Distributions & Expectation | 18/20 | 90% | L1 | Active Core
+- 10 | EM & DM | Graph Theory: Trees, Coloring, Planar & Degree | 18/20 | 90% | L1 | Active Core
+- 11 | CN | IPv4/IPv6, Subnetting, CIDR & Fragmentation | 17/20 | 85% | L1 | 8/8 Recent (100%); note 2027 CN lists IPv4 Fragmentation, CIDR, NAT
+- 12 | CN | TCP: Congestion Control (AIMD), Flow & UDP | 17/20 | 85% | L1 | 8/8 Recent (100%); [2027 UPDATED: UDP no longer listed; focus TCP flow/congestion + socket API]
+- 13 | OS | Virtual Memory: Multi-Level Paging, TLB & EMAT | 17/20 | 85% | L1 | 8/8 Recent (100%)
+- 14 | Algorithms | Asymptotic Analysis (O/Ω/Θ) & Recurrences | 17/20 | 85% | L1 | Active Core
+- 15 | C & DS | Binary Trees, BST, AVL Trees & Traversals | 17/20 | 85% | L1 | Active Core
+- 16 | COA | Cache Memory: Mapping, Tag Bits & AMAT | 17/20 | 85% | L1 | Active Core [2027 explicitly names cache mapping & memory interfacing/performance]
+- 17 | Digital Logic | Boolean Algebra, K-Maps & Minterm Minimization | 17/20 | 85% | L1 | Active Core [2027 explicitly names algebraic, K-map, tabular]
+- 18 | CN | Application Protocols: HTTP, DNS, SMTP, DHCP, ARP | 17/20 | 85% | L1 | [2027 TRIMMED: Only DNS & HTTP remain listed; ARP/DHCP/ICMP/SMTP/FTP/Email removed]
+- 19 | EM & DM | Calculus: Limits, Continuity, Extrema & Integrals | 17/20 | 85% | L1 | Active Core
+- 20 | Algorithms | Graph Algos: MST & Shortest Paths (Dijkstra/BF/FW) | 16/20 | 80% | L1 | Active Core
+- 21 | Compiler Design | Parsing: LL(1), LR(0), SLR, LALR, CLR & Ambiguity | 16/20 | 80% | L1 | Active Core
+- 22 | TOC | DFA, NFA, Minimization & State Counting | 16/20 | 80% | L1 | Active Core
+- 23 | Compiler Design | Intermediate Code (SSA/Backpatch) & Optimizations | 15/20 | 75% | L2 | 8/8 Recent (+42pp Rising)
+- 24 | C & DS | Stacks, Queues, Circular Queue & Linked Lists | 15/20 | 75% | L2 | Active
+- 25 | Digital Logic | Combinational Circuits: MUX, Decoder & Adders | 15/20 | 75% | L2 | Active [2027: Design emphasis]
+- 26 | OS | Processes, Threads, fork() & Context Switch | 14/20 | 70% | L2 | 8/8 Recent (+50pp Rising)
+- 27 | C & DS | Binary Heaps (Min/Max) & Priority Queues | 14/20 | 70% | L2 | Active
+- 28 | OS | Page Replacement: LRU, FIFO, OPT & Belady's Anomaly | 14/20 | 70% | L2 | Active
+- 29 | EM & DM | Propositional & First-Order Predicate Logic | 14/20 | 70% | L2 | Active
+- 30 | OS | File Systems (Inode/Free List) & Disk Scheduling | 14/20 | 70% | L2 | Active
+- 31 | DBMS | SQL Queries: Joins, GROUP BY, HAVING & Subqueries | 14/20 | 70% | L2 | 4/8 Recent (-33pp Cooling)
+- 32 | TOC | Closure Properties & Chomsky Hierarchy | 14/20 | 70% | L2 | 3/8 Recent (-54pp Cooling)
+- 33 | Algorithms | Sorting & Searching (Quick, Merge, Insertion, Bin) | 13/20 | 65% | L2 | 7/8 Recent (+38pp Rising)
+- 34 | COA | Instruction Format, Opcodes & Addressing Modes | 13/20 | 65% | L2 | Active
+- 35 | COA | CPU Performance: Clock Cycle, CPI & Speedup | 13/20 | 65% | L2 | Active [2027: Control unit split hardwired/microprogrammed]
+- 36 | DBMS | Relational Algebra, Calculus & ER Modeling | 13/20 | 65% | L2 | Active
+- 37 | EM & DM | Sets, Relations, Functions, Posets & Lattices | 13/20 | 65% | L2 | Active
+- 38 | OS | Process Sync: Semaphores, Mutex & Critical Section | 13/20 | 65% | L2 | 4/8 Recent (-25pp Cooling)
+- 39 | TOC | Turing Machines, Decidability & Reductions | 13/20 | 65% | L2 | 4/8 Recent (-25pp Cooling)
+- 40 | CN | Data Link: Sliding Window, CSMA/CD, Ethernet & CRC | 12/20 | 60% | L2 | [2027 TRIMMED: Framing & Ethernet bridging no longer listed]
+- 41 | DBMS | Indexing: B-Trees, B+-Trees & Dense/Sparse | 12/20 | 60% | L2 | Active
+- 42 | EM & DM | Combinatorics, Counting & Generating Functions | 12/20 | 60% | L2 | Active
+- 43 | OS | Deadlocks: Banker's, RAG & Prevention/Avoidance | 12/20 | 60% | L2 | Active
+- 44 | COA | I/O Organization: DMA, Interrupts & Daisy Chain | 11/20 | 55% | L3 | 6/8 Recent (+33pp Rising)
+- 45 | Algorithms | DFS, BFS, Topological Sort & DAG Algorithms | 11/20 | 55% | L3 | Active
+- 46 | DBMS | Transactions, ACID, Serializability & 2PL | 11/20 | 55% | L3 | Active
+- 47 | C & DS | Hashing: Linear/Double Probing & Chaining | 10/20 | 50% | L3 | 6/8 Recent (+42pp Rising)
+- 48 | Compiler Design | SDT, SDD, S-Attributed & L-Attributed Rules | 10/20 | 50% | L3 | 6/8 Recent (+42pp Rising)
+- 49 | Compiler Design | Lexical Analysis, Tokenization & Symbol Table | 10/20 | 50% | L3 | Active
+- 50 | CN | Routing: Distance Vector & Link State (OSPF/RIP) | 9/20 | 45% | L3 | [2027: Shortest-path/flooding separate entries removed]
+- 51 | Digital Logic | Sequential Circuits: Flip-Flops, Counters & FSM | 9/20 | 45% | L3 | Active [2027: Design emphasis]
+- 52 | EM & DM | Algebraic Structures: Groups, Subgroups & Rings | 9/20 | 45% | L3 | Active
+- 53 | Algorithms | Dynamic Programming, Greedy & Divide-and-Conquer | 8/20 | 40% | L3 | 2/8 Recent (-25pp Cooling)
+- 54 | COA | Main Memory Design: DRAM Refresh & Chip Select | 8/20 | 40% | L3 | 1/8 Recent (-45pp Cooling; [2027 CHECK: Main/secondary storage no longer explicitly listed])
+- 55 | Compiler Design | Runtime Environments: Activation Records & Heap | 7/20 | 35% | L4 | 1/8 Recent (-37pp Cooling)
+- 56 | CN | Network Security & Crypto (RSA, SHA-1/MD5) | 5/20 | 25% | L4 | 0/8 Recent [RETIRED Post-2019; years: 2013*, 2014 S1, 2016 S1/S2, 2019]
+- 57 | Legacy SE / Web | Software Engineering & Web (SDLC, COCOMO, Cyclomatic Complexity, Testing) | 5/20 | 25% | L4 | 0/8 Recent [RETIRED Post-2014; years: 2010, 2011, 2013, 2014 S1/S3]
+- 58 | OS | Contiguous Memory Allocation (Best/First/Worst Fit) | 4/20 | 20% | L4 | 3/8 Recent (+30pp Rising)
+- 59 | EM & DM | Numerical Methods (Newton-Raphson, Bisection, Trapezoidal) | 4/20 | 20% | L4 | 0/8 Recent [RETIRED Post-2016; years: 2010, 2012, 2013, 2014 S2]
+- 60 | TOC | Complexity Theory: P, NP & NP-Complete | 4/20 | 20% | L4 | 0/8 Recent [INACTIVE* — still in official syllabus; years: 2012, 2013*, 2014 S1/S3]
+
+CS 2027 Official Syllabus Revision Summary (Alert Banner inside CS View):
+- 7 of 10 sections unchanged word-for-word from 2026.
+- 3 sections rewritten:
+  1) Digital Logic: explicitly names algebraic technique, K-map, tabular method; design of combinational/sequential circuits; fixed & floating-point arithmetic.
+  2) COA: ALU design, hardwired & microprogrammed control unit, memory interfacing/hierarchy performance & cache mapping emphasized; data-path, main memory, and secondary storage no longer listed.
+  3) Computer Networks: switching performance metrics added; "socket API" clarified; OSI/TCP-IP stacks, framing, Ethernet bridging, separate shortest-path/flooding entries, ARP, DHCP, ICMP, UDP, SMTP, FTP, Email removed; Application Layer trimmed to DNS & HTTP only.
+
+Also include the "Last 15 Years Papers Archive" tab:
+- CS 17-PDF Archive Inventory Table (2010–2026, showing year, pages, sets, extraction mode, notes — e.g., 2015/2017/2021 missing, 2013 deduplicated) + official/external download link placeholders + local PDF file picker so users can open their own downloaded paper PDFs offline without bloating the app.
+- For all other 29 branches: dynamic year range (up to 15 years, or "Since Launch / New in 2027" for RA) + external paper link slot + local PDF reader.
+- Strict Data Honesty Rule: NEVER invent fake subject-wise average mark numbers where the source PDF does not supply them. Show exact appearance counts/chance % for CS, official fixed mark splits (e.g., GA 15 + Maths 13 + Core 72) for all branches, and mark unverified fields clearly as "Source Needed / Estimated".
+
+====================================================================
+4. DEDICATED GENERAL APTITUDE (GA – 15 MARKS) + FREE YOUTUBE TEACHERS HUB
+====================================================================
+Common across ALL 30 branches (100% repeat rate: 20/20 papers, 15/100 marks):
+- Official 4 GATE GA Sections (with completion checkboxes & subtopic notes):
+  1) Verbal Aptitude: Basic English grammar (tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement, parts of speech), vocabulary (words, idioms, phrases in context), reading comprehension, narrative sequencing.
+  2) Quantitative Aptitude: Data interpretation (bar graphs, pie charts, 2D/3D plots, maps, tables), numerical computation & estimation (ratios, %, powers, exponents & logs, P&C, series), mensuration & geometry, elementary statistics & probability.
+  3) Analytical Aptitude: Logic (deduction & induction), analogy, numerical relations & reasoning.
+  4) Spatial Aptitude: 2D/3D shape transformation (translation, rotation, scaling, mirroring, assembling, grouping), paper folding/cutting, patterns.
+
+- Integrated "Reasoning From Scratch – Free Hinglish YouTube Teachers Guide" Sub-Tab:
+  Note Akash Sir (Vidyagram) as an optional base reference. Include a searchable accordion/table of 30 topics × 5 free YouTube teachers/channels (with one-click YouTube search query generator: "[Topic Name] by [Teacher Name] basic playlist"):
+  * Part 1 – Verbal Reasoning (20 topics):
+    1. Coding-Decoding: Vikramjeet Sir (Rankers Gurukul), Piyush Varshney Sir (Piyush Varshney Reasoning), Deepak Tirthyani Sir (Reasoning Life by Deepak Sir), Arun Kumar Sir (Arun Sir Reasoning), Sandeep Choudhary Sir (Rojgar with Ankit)
+    2. Analogy: Vikramjeet Sir (Rankers Gurukul), Vinay Tiwari Sir (SSC Adda247), Deepak Tirthyani Sir (Reasoning Life by Deepak Sir), Lalit Deshwal Sir (SSC Wallah), Rahul Mishra Sir (Rojgar with Ankit)
+    3. Classification (Odd One Out): Atul Awasthi Sir (SSC Adda247), Vikramjeet Sir (Rankers Gurukul), Deepak Tirthyani Sir (Reasoning Life by Deepak Sir), Sandeep Choudhary Sir (Rojgar with Ankit), Lalit Deshwal Sir (SSC Wallah)
+    4. Number & Alphabet Series: Piyush Varshney Sir, Vikramjeet Sir, Vinay Tiwari Sir, Deepak Tirthyani Sir, Arun Kumar Sir
+    5. Missing Number: Vikramjeet Sir, Vinay Tiwari Sir, Deepak Tirthyani Sir, Atul Awasthi Sir (SSC Adda247), Lalit Deshwal Sir (SSC Wallah)
+    6. Blood Relation: Piyush Varshney Sir, Vikramjeet Sir, Saurav Singh Sir (Adda247), Deepak Tirthyani Sir, Sandeep Choudhary Sir
+    7. Direction & Distance: Arun Kumar Sir, Vikramjeet Sir, Piyush Varshney Sir, Saurav Singh Sir, Deepak Tirthyani Sir
+    8. Order & Ranking: Piyush Varshney Sir, Vikramjeet Sir, Arun Kumar Sir, Saurav Singh Sir, Sandeep Choudhary Sir
+    9. Syllogism: Piyush Varshney Sir (100/50 & Venn), Ankush Lamba Sir (Banking Chronicle – Venn Diagram), Vikramjeet Sir, Puneet Kumar Sharma Sir (Banking Wallah / Unacademy), Deepak Tirthyani Sir
+    10. Venn Diagram: Vikramjeet Sir, Deepak Tirthyani Sir, Atul Awasthi Sir, Sandeep Choudhary Sir, Lalit Deshwal Sir
+    11. Dice & Cube: Piyush Varshney Sir, Vikramjeet Sir, Arun Kumar Sir, Atul Awasthi Sir, Deepak Tirthyani Sir
+    12. Calendar: Piyush Varshney Sir, Vikramjeet Sir, Deepak Tirthyani Sir, Arun Kumar Sir, Atul Awasthi Sir
+    13. Clock: Piyush Varshney Sir, Vikramjeet Sir, Deepak Tirthyani Sir, Arun Kumar Sir, Sandeep Choudhary Sir
+    14. Mathematical Operations (BODMAS): Vikramjeet Sir, Vinay Tiwari Sir, Deepak Tirthyani Sir, Lalit Deshwal Sir, Rahul Mishra Sir
+    15. Inequality: Ankush Lamba Sir, Saurav Singh Sir, Puneet Kumar Sharma Sir, Piyush Varshney Sir, Sachin Modi Sir (Banking Wallah)
+    16. Seating Arrangement: Ankush Lamba Sir (Thread/Basic Method), Puneet Kumar Sharma Sir, Radhey Sir (Radhey Ki Reasoning), Saurav Singh Sir, Deepak Tirthyani Sir
+    17. Puzzles: Ankush Lamba Sir (1000 Puzzle Series), Puneet Kumar Sharma Sir, Radhey Sir, Saurav Singh Sir, Sachin Modi Sir
+    18. Machine Input-Output: Ankush Lamba Sir, Saurav Singh Sir, Piyush Varshney Sir, Sachin Modi Sir, Deepak Tirthyani Sir
+    19. Data Sufficiency: Saurav Singh Sir, Ankush Lamba Sir, Deepak Tirthyani Sir, Sachin Modi Sir, Vikramjeet Sir
+    20. Alphabet Test, Dictionary & Word Formation: Vikramjeet Sir, Piyush Varshney Sir, Deepak Tirthyani Sir, Sandeep Choudhary Sir, Atul Awasthi Sir
+  * Part 2 – Analytical & Logical Reasoning (5 topics):
+    1. Statement & Assumption: Piyush Varshney Sir, Deepak Tirthyani Sir, Vikramjeet Sir, Saurav Singh Sir, Arun Kumar Sir
+    2. Statement & Conclusion: Piyush Varshney Sir, Vikramjeet Sir, Deepak Tirthyani Sir, Sachin Modi Sir, Sandeep Choudhary Sir
+    3. Statement & Arguments: Piyush Varshney Sir, Deepak Tirthyani Sir, Arun Kumar Sir, Saurav Singh Sir, Vikramjeet Sir
+    4. Course of Action: Piyush Varshney Sir, Deepak Tirthyani Sir, Sachin Modi Sir, Vikramjeet Sir, Saurav Singh Sir
+    5. Cause & Effect: Deepak Tirthyani Sir, Piyush Varshney Sir, Saurav Singh Sir, Arun Kumar Sir, Sachin Modi Sir
+  * Part 3 – Non-Verbal / Visual Reasoning (5 topics — highlight relevance to GATE Spatial Aptitude):
+    1. Counting of Figures: Vikramjeet Sir, Deepak Tirthyani Sir, Piyush Varshney Sir, Atul Awasthi Sir, Sandeep Choudhary Sir
+    2. Mirror & Water Image: Vikramjeet Sir, Vinay Tiwari Sir, Deepak Tirthyani Sir, Lalit Deshwal Sir, Sandeep Choudhary Sir
+    3. Paper Folding & Cutting: Vikramjeet Sir, Deepak Tirthyani Sir, Vinay Tiwari Sir, Arun Kumar Sir, Rahul Mishra Sir
+    4. Embedded Figures: Vikramjeet Sir, Atul Awasthi Sir, Deepak Tirthyani Sir, Lalit Deshwal Sir, Sandeep Choudhary Sir
+    5. Figure Series, Analogy & Completion: Vikramjeet Sir, Vinay Tiwari Sir, Deepak Tirthyani Sir, Lalit Deshwal Sir, Saurabh Sir (Testbook SuperCoaching)
+  * Show the 4 Golden Rules Card: (1) Exact YouTube search template, (2) 1 Topic = 1 Teacher (avoid mixing tricks), (3) Handwritten notes (formulas + alphabet place values A=1..Z=26), (4) Solve 50–100 PYQs immediately after each topic.
+  * Label clearly that this YouTube directory covers Reasoning/Non-Verbal foundations (supporting GATE Analytical & Spatial Aptitude and other Govt exams), while GATE Verbal English and Quantitative DI need separate practice slots.
+
+====================================================================
+5. COLOR-CODED PRIORITY, STATUS & MOMENTUM BADGES (ACCESSIBLE)
+====================================================================
+Use distinct colors + text labels/icons (never rely on color alone for accessibility):
+- Crimson / Red — "L1 Guaranteed Core (80–100%)" or "8/8 Recent (100%)"
+- Flame / Orange — "Rising Momentum (2022–26 ↑ +pp)"
+- Amber / Yellow — "L2 Very High (60–79%)"
+- Sky / Teal — "L3 High-Yield (40–59%)"
+- Slate-Blue — "Cooling Active (↓ -pp)" or "L4 Moderate (20–39%)"
+- Purple — "2027 Syllabus Updated / Trimmed / New"
+- Muted Gray (strikethrough option) — "Retired (Do Not Waste Time)" or "Inactive* (Watchlist)"
+- Emerald Green — "Completed ✓"
+
+Provide one-click filter chips: [All] [Must-Do 8/8] [L1 Core] [L2 Very High] [Rising ↑] [2027 Updated] [Incomplete] [Hide Retired].
+
+====================================================================
+6. TIME-ADAPTIVE DYNAMIC STUDY SCHEDULER (WORKS FOR ANY TIME LEFT)
+====================================================================
+Whenever ANY user opens or downloads the app — whether they have 7 days, 20 days, 42 days, 90 days, 6 months, or 1+ year left — auto-generate a realistic, day-by-day checklist strictly calibrated to their actual remaining time:
+- Inputs:
+  1) Selected Branch + Shift Date (auto-calculates Days Left from today, plus option to edit target exam date for GATE 2028+ aspirants)
+  2) Daily Study Hours (1–12 hrs/day slider)
+  3) Target Mode: "Qualify / Pass Survival (Minimum High-ROI Topics)" | "Safe Score / Good Rank" | "Top Rank (Full Coverage)"
+  4) Current Level: Beginner / Intermediate / Revision Only
+- Adaptive Time-Bucket Engine (Total Available Hours = Days Left × Daily Hours):
+  * Emergency / Crunch (≤ 21 days): Only GA essentials + 11 "8/8 Recent" subtopics + top L1 active topics + previous-year rapid revision. Strictly exclude L3/L4/cooling/retired topics!
+  * Short-Term Pass & Focus (22–60 days): GA (15 marks) + all L1 Guaranteed Core (22) + Rising L2/L3 topics (#23, #26, #33, #44, #47, #48) + mock/PYQ blocks. Auto-cap daily topic count to realistic study hours.
+  * Medium-Term Strong Score (61–120 days): GA + L1 + L2 + L3 Active (skipping retired topics) + weekly full mocks & revision cycles.
+  * Long-Term Mastery (121+ days): Complete revised 2027 syllabus across all levels + multi-round spaced revision + full PYQ & mock test calendar.
+- Dynamic Rebalancing: Every time a user ticks a topic complete or changes Daily Hours, recalculate remaining days, remaining workload, and projected coverage percentage immediately. Exclude Retired CS topics (#56, #57, #59) automatically from study plans unless user explicitly toggles "Show Legacy/Retired".
+
+====================================================================
+7. VISUAL PROGRESS TRACKER ("CIRCULATION" & FILL ANIMATIONS)
+====================================================================
+- Animated Circular SVG Progress Rings on the Dashboard for:
+  * Overall Readiness %
+  * General Aptitude (GA – 15 Marks) %
+  * Core Subject Syllabus %
+  * High-Priority / Must-Do (L1 + 8/8 Recent) %
+- Smooth horizontal fill bars inside each subject card (e.g., EM & DM, Digital Logic, COA, C & DS, Algorithms, TOC, Compiler Design, OS, DBMS, CN).
+- Ticking any topic checkbox triggers a crisp fill animation, updates all circular rings & counters in real time, tracks daily study streak, and shows "Topics Done (e.g., 18/57 Active CS Topics)" + "High-Chance Core Covered %".
+- Visual Analytics Charts (lightweight inline SVG / CSS charts — zero heavy CDN dependencies so offline PWA stays fast):
+  * Level Distribution Donut/Bar Chart (22 L1, 21 L2, 11 L3, 6 L4, 0 L5)
+  * 2022–2026 Momentum diverging bar chart (Top 7 Rising vs 7 Cooling Active)
+  * Subject-wise Subtopic Count & Completion Heatmap
+
+====================================================================
+8. OPTIONAL "CAREER & GOVT JOBS HUB" (AFTER GATE / PARALLEL EXAMS)
+====================================================================
+Dedicated tab showing parallel Central, Technical, Banking, Railway, and State Govt exams so aspirants can maximize syllabus overlap (with modular JSON so other branches/states can be plugged in easily; mark current detailed pack as "CSE/CS-IT + UP Sample Pack — Approx. Info, Always Verify Latest Official Notification").
+- Privacy-Safe Optional Client-Side Eligibility Filter (nothing hardcoded, stored locally only):
+  * Branch/Degree selector | State filter | Optional "Age & Category Relaxation" calculator | Optional "Desk Posts / No Physical/Height Test Only" toggle | Min Graduation % slider.
+- Technical / Core CSE Central Exams:
+  1. GATE → PSU Jobs (IOCL, ONGC, NTPC, PGCIL, BHEL, DRDO) [Annual, Form ~Aug–Sep, Exam Feb]
+  2. ISRO Scientist/Engineer 'SC' (Core CSE + Aptitude + basic SE/Web) [Vacancy-based, min 65% / 6.84 CGPA note]
+  3. NIC / NIELIT Scientist 'B' & STA 'A' (35% Generic + 65% Tech incl. SE, Web, Cyber/Cloud) [Every 1–2 yrs]
+  4. BARC OCES / DGFS (100% Core GATE CS syllabus, no GA; online test or GATE score + interview) [Annual, Form ~Jan–Feb, min 60%]
+  5. IBPS SO (IT Officer) & SBI SO (IT/Systems) (Pre + IT Mains + Interview) [Annual/Vacancy]
+  6. RRB JE (IT) (CBT-1 + CBT-2 incl. C/C++/Java/Web/SE/Office) [Vacancy-based]
+- Non-Technical Central Exams (with Desk-Post notes where applicable):
+  7. SSC CGL (highlight Desk Posts only option: ASO CSS/MEA/Railways, Auditor, Accountant, Tax Assistant, JSO) [Annual]
+  8. Banking PO/Clerk (IBPS PO/Clerk, SBI PO/Clerk, IBPS RRB) [Annual, 5–6 exams/yr]
+  9. RBI Grade B (min 60% note) & RBI Assistant [Annual]
+  10. RRB NTPC (Graduate) [Vacancy-based]
+  11. LIC AAO / NIACL AO (IT & Generalist) [Vacancy-based]
+- State Govt Exams (Sample Pack: Uttar Pradesh — modular for other states):
+  12. UPPSC PCS (Non-Police admin posts option: SDM, BDO, Naib Tehsildar, Treasury Officer, etc.) [Annual]
+  13. UPPSC RO/ARO (No interview; GS + Hindi + Drafting + Essay) [Every 1–2 yrs]
+  14. UPPCL AE (CS/IT) (150 Core CSE + 20 GK + 20 Reasoning + 10 Hindi) [Vacancy-based]
+  15. UPSSSC PET → Group C (Lekhpal, Junior Assistant, VDO, Computer Operator) [Annual]
+- 4 Overlapping Preparation Tracks Matrix ("Ek Baar Taiyari, Multiple Exams"):
+  * Track 1 (Core CSE Tech): GATE CSE + Aptitude → PSUs, ISRO, BARC, NIC/NIELIT, UPPCL AE, IBPS SO Mains, RRB JE (IT)
+  * Track 2 (Banking & Insurance): Speed Maths, Puzzles, English, Banking GA → IBPS/SBI PO & Clerk, RRB, RBI Assistant, LIC AAO, NIACL AO, IBPS SO Pre
+  * Track 3 (SSC & Railways): Arithmetic + Advance Maths, English, GK → SSC CGL (Desk Posts), RRB NTPC, RRB JE CBT-1
+  * Track 4 (State Govt): GS + State Special + General Hindi → State PCS (Non-Police), RO/ARO, PET/Group C
+
+====================================================================
+9. DELIVERABLE & CODE QUALITY REQUIREMENTS
+====================================================================
+- Clean folder structure with README.md explaining how to run locally, deploy free on GitHub Pages/Netlify, install as PWA, and plug in JSON data for any of the remaining 29 branches.
+- Zero broken links, zero placeholder lorem ipsum, zero fabricated historical numbers, accessible contrast, and smooth mobile navigation (bottom tab bar on mobile, sidebar on desktop).

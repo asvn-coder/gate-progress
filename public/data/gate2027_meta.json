@@ -1,0 +1,349 @@
+{
+  "examName": "GATE 2027",
+  "organizingInstitute": "IIT Madras",
+  "officialWebsite": "https://gate2027.iitm.ac.in",
+  "tentativeResultsDate": "2027-03-19",
+  "scheduleDisclaimer": "Tentative — confirm on admit card / gate2027.iitm.ac.in",
+  "pattern": {
+    "durationMinutes": 180,
+    "mode": "Computer Based Test (CBT)",
+    "language": "English",
+    "totalQuestions": 65,
+    "gaQuestions": 10,
+    "subjectQuestions": 55,
+    "totalMarks": 100,
+    "questionTypes": ["MCQ", "MSQ", "NAT"],
+    "negativeMarking": {
+      "mcq1Mark": "-1/3 mark",
+      "mcq2Mark": "-2/3 mark",
+      "msq": "0 negative marking (NO partial credit)",
+      "nat": "0 negative marking"
+    }
+  },
+  "keyUpdates2027": [
+    "Revised syllabi released across multiple papers for GATE 2027 — verify against official IIT Madras syllabus PDFs.",
+    "New paper introduced: RA (Robotics & Automation) with Part A Compulsory (60 marks) + Part B1 Electrical or B2 Mechanical (25 marks).",
+    "TF (Textile Engineering & Fibre Science) merged into XE as optional section XE9.",
+    "CS Computer Science syllabus rewritten in 3 of 10 sections (Digital Logic, COA, Computer Networks); 7 sections unchanged word-for-word."
+  ],
+  "schedule": [
+    { "date": "2027-02-06", "dayLabel": "6 Feb 2027 (Sat)", "shift": "FN", "time": "9:30 AM – 12:30 PM", "sessions": ["CS1", "MT"] },
+    { "date": "2027-02-06", "dayLabel": "6 Feb 2027 (Sat)", "shift": "AN", "time": "2:30 PM – 5:30 PM", "sessions": ["CS2", "ES"] },
+    { "date": "2027-02-07", "dayLabel": "7 Feb 2027 (Sun)", "shift": "FN", "time": "9:30 AM – 12:30 PM", "sessions": ["CS3", "GG", "RA"] },
+    { "date": "2027-02-07", "dayLabel": "7 Feb 2027 (Sun)", "shift": "AN", "time": "2:30 PM – 5:30 PM", "sessions": ["AG", "BM", "EE", "GE", "MN", "XH"] },
+    { "date": "2027-02-13", "dayLabel": "13 Feb 2027 (Sat)", "shift": "FN", "time": "9:30 AM – 12:30 PM", "sessions": ["EC1", "ST", "XE", "XL"] },
+    { "date": "2027-02-13", "dayLabel": "13 Feb 2027 (Sat)", "shift": "AN", "time": "2:30 PM – 5:30 PM", "sessions": ["EC2", "ME"] },
+    { "date": "2027-02-14", "dayLabel": "14 Feb 2027 (Sun)", "shift": "FN", "time": "9:30 AM – 12:30 PM", "sessions": ["AE", "AR", "DA1", "EY", "IN", "PE"] },
+    { "date": "2027-02-14", "dayLabel": "14 Feb 2027 (Sun)", "shift": "AN", "time": "2:30 PM – 5:30 PM", "sessions": ["CH", "DA2", "PI"] },
+    { "date": "2027-02-20", "dayLabel": "20 Feb 2027 (Sat)", "shift": "FN", "time": "9:30 AM – 12:30 PM", "sessions": ["CE1"] },
+    { "date": "2027-02-20", "dayLabel": "20 Feb 2027 (Sat)", "shift": "AN", "time": "2:30 PM – 5:30 PM", "sessions": ["CE2"] },
+    { "date": "2027-02-21", "dayLabel": "21 Feb 2027 (Sun)", "shift": "FN", "time": "9:30 AM – 12:30 PM", "sessions": ["BT", "MA"] },
+    { "date": "2027-02-21", "dayLabel": "21 Feb 2027 (Sun)", "shift": "AN", "time": "2:30 PM – 5:30 PM", "sessions": ["CY", "NM", "PH"] }
+  ],
+  "papers": [
+    {
+      "code": "CS",
+      "name": "Computer Science & Information Technology",
+      "category": "Core Engineering",
+      "flagship": true,
+      "hasVerifiedData": true,
+      "sessions": ["CS1", "CS2", "CS3"],
+      "markSplit": { "ga": 15, "maths": 13, "core": 72, "label": "GA 15 + Engg Maths 13 + Core Subject 72 = 100" },
+      "allowedSecondary": ["DA", "EC", "EE", "MA", "ST", "XE", "RA"],
+      "archiveRange": "2010–2026 (17 archival PDFs audited)"
+    },
+    {
+      "code": "AE",
+      "name": "Aerospace Engineering",
+      "category": "Core Engineering",
+      "sessions": ["AE"],
+      "markSplit": { "ga": 15, "maths": 13, "core": 72, "label": "GA 15 + Engg Maths 13 + Core Subject 72 = 100" },
+      "allowedSecondary": ["CE", "ME", "XE"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "AG",
+      "name": "Agricultural Engineering",
+      "category": "Core Engineering",
+      "sessions": ["AG"],
+      "markSplit": { "ga": 15, "maths": 13, "core": 72, "label": "GA 15 + Engg Maths 13 + Core Subject 72 = 100" },
+      "allowedSecondary": ["CE", "XL"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "AR",
+      "name": "Architecture and Planning",
+      "category": "Multi-Part Paper",
+      "sessions": ["AR"],
+      "markSplit": { "ga": 15, "partA": 60, "partB": 25, "label": "GA 15 + Part A (Common) 60 + Part B1 Architecture / B2 Planning 25 = 100" },
+      "subOptions": ["Part B1: Architecture", "Part B2: Planning"],
+      "allowedSecondary": ["CE", "GE"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "BM",
+      "name": "Biomedical Engineering",
+      "category": "Core Engineering",
+      "sessions": ["BM"],
+      "markSplit": { "ga": 15, "maths": 13, "core": 72, "label": "GA 15 + Engg Maths 13 + Core Subject 72 = 100" },
+      "allowedSecondary": ["BT", "EC", "IN", "XL"],
+      "archiveRange": "Since Launch (2020–2026)"
+    },
+    {
+      "code": "BT",
+      "name": "Biotechnology",
+      "category": "Core Engineering",
+      "sessions": ["BT"],
+      "markSplit": { "ga": 15, "maths": 13, "core": 72, "label": "GA 15 + Engg Maths 13 + Core Subject 72 = 100" },
+      "allowedSecondary": ["BM", "XL", "EY"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "CE",
+      "name": "Civil Engineering",
+      "category": "Core Engineering",
+      "sessions": ["CE1", "CE2"],
+      "markSplit": { "ga": 15, "maths": 13, "core": 72, "label": "GA 15 + Engg Maths 13 + Core Subject 72 = 100" },
+      "allowedSecondary": ["AE", "AG", "AR", "ES", "GE", "NM", "XE"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "CH",
+      "name": "Chemical Engineering",
+      "category": "Core Engineering",
+      "sessions": ["CH"],
+      "markSplit": { "ga": 15, "maths": 13, "core": 72, "label": "GA 15 + Engg Maths 13 + Core Subject 72 = 100" },
+      "allowedSecondary": ["ES", "PE", "XE"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "CY",
+      "name": "Chemistry",
+      "category": "Direct Subject",
+      "sessions": ["CY"],
+      "markSplit": { "ga": 15, "core": 85, "label": "GA 15 + Subject 85 = 100" },
+      "allowedSecondary": ["CH", "XL", "XE"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "DA",
+      "name": "Data Science & Artificial Intelligence",
+      "category": "Direct Subject",
+      "sessions": ["DA1", "DA2"],
+      "markSplit": { "ga": 15, "core": 85, "label": "GA 15 + Subject 85 = 100" },
+      "allowedSecondary": ["CS", "EC", "EE", "MA", "ME", "PH", "ST", "XE"],
+      "archiveRange": "Since Launch (2024–2026)"
+    },
+    {
+      "code": "EC",
+      "name": "Electronics & Communication Engineering",
+      "category": "Core Engineering",
+      "sessions": ["EC1", "EC2"],
+      "markSplit": { "ga": 15, "maths": 13, "core": 72, "label": "GA 15 + Engg Maths 13 + Core Subject 72 = 100" },
+      "allowedSecondary": ["CS", "DA", "EE", "IN", "PH", "RA"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "EE",
+      "name": "Electrical Engineering",
+      "category": "Core Engineering",
+      "sessions": ["EE"],
+      "markSplit": { "ga": 15, "maths": 13, "core": 72, "label": "GA 15 + Engg Maths 13 + Core Subject 72 = 100" },
+      "allowedSecondary": ["CS", "DA", "EC", "IN", "PH", "RA"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "ES",
+      "name": "Environmental Science & Engineering",
+      "category": "Core Engineering",
+      "sessions": ["ES"],
+      "markSplit": { "ga": 15, "maths": 13, "core": 72, "label": "GA 15 + Engg Maths 13 + Core Subject 72 = 100" },
+      "allowedSecondary": ["CE", "CH", "GE", "EY"],
+      "archiveRange": "Since Launch (2021–2026)"
+    },
+    {
+      "code": "EY",
+      "name": "Ecology and Evolution",
+      "category": "Direct Subject",
+      "sessions": ["EY"],
+      "markSplit": { "ga": 15, "core": 85, "label": "GA 15 + Subject 85 = 100" },
+      "allowedSecondary": ["ES", "XL", "BT"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "GE",
+      "name": "Geomatics Engineering",
+      "category": "Multi-Part Paper",
+      "sessions": ["GE"],
+      "markSplit": { "ga": 15, "partA": 55, "partB": 30, "label": "GA 15 + Part A 55 + Part B1 Surveying & Mapping / B2 Image Processing & Analysis 30 = 100" },
+      "subOptions": ["Part B1: Surveying & Mapping", "Part B2: Image Processing & Analysis"],
+      "allowedSecondary": ["AR", "CE", "ES", "GG"],
+      "archiveRange": "Since Launch (2022–2026)"
+    },
+    {
+      "code": "GG",
+      "name": "Geology & Geophysics",
+      "category": "Multi-Part Paper",
+      "sessions": ["GG"],
+      "markSplit": { "ga": 15, "partA": 25, "partB": 60, "label": "GA 15 + Part A 25 + Part B1 Geology / B2 Geophysics 60 = 100" },
+      "subOptions": ["Part B1: Geology", "Part B2: Geophysics"],
+      "allowedSecondary": ["CE", "GE", "MN", "PE"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "IN",
+      "name": "Instrumentation Engineering",
+      "category": "Core Engineering",
+      "sessions": ["IN"],
+      "markSplit": { "ga": 15, "maths": 13, "core": 72, "label": "GA 15 + Engg Maths 13 + Core Subject 72 = 100" },
+      "allowedSecondary": ["BM", "EC", "EE", "ME", "PH", "RA"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "MA",
+      "name": "Mathematics",
+      "category": "Direct Subject",
+      "sessions": ["MA"],
+      "markSplit": { "ga": 15, "core": 85, "label": "GA 15 + Subject 85 = 100" },
+      "allowedSecondary": ["CS", "DA", "PH", "ST"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "ME",
+      "name": "Mechanical Engineering",
+      "category": "Core Engineering",
+      "sessions": ["ME"],
+      "markSplit": { "ga": 15, "maths": 13, "core": 72, "label": "GA 15 + Engg Maths 13 + Core Subject 72 = 100" },
+      "allowedSecondary": ["AE", "DA", "IN", "NM", "PI", "RA", "XE"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "MN",
+      "name": "Mining Engineering",
+      "category": "Core Engineering",
+      "sessions": ["MN"],
+      "markSplit": { "ga": 15, "maths": 13, "core": 72, "label": "GA 15 + Engg Maths 13 + Core Subject 72 = 100" },
+      "allowedSecondary": ["CE", "GG", "PE"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "MT",
+      "name": "Metallurgical Engineering",
+      "category": "Core Engineering",
+      "sessions": ["MT"],
+      "markSplit": { "ga": 15, "maths": 13, "core": 72, "label": "GA 15 + Engg Maths 13 + Core Subject 72 = 100" },
+      "allowedSecondary": ["CH", "ME", "XE"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "NM",
+      "name": "Naval Architecture & Marine Engineering",
+      "category": "Core Engineering",
+      "sessions": ["NM"],
+      "markSplit": { "ga": 15, "maths": 13, "core": 72, "label": "GA 15 + Engg Maths 13 + Core Subject 72 = 100" },
+      "allowedSecondary": ["CE", "ME", "XE"],
+      "archiveRange": "Since Launch (2022–2026)"
+    },
+    {
+      "code": "PE",
+      "name": "Petroleum Engineering",
+      "category": "Core Engineering",
+      "sessions": ["PE"],
+      "markSplit": { "ga": 15, "maths": 13, "core": 72, "label": "GA 15 + Engg Maths 13 + Core Subject 72 = 100" },
+      "allowedSecondary": ["CH", "GG", "MN"],
+      "archiveRange": "Since Launch (2016–2026)"
+    },
+    {
+      "code": "PH",
+      "name": "Physics",
+      "category": "Direct Subject",
+      "sessions": ["PH"],
+      "markSplit": { "ga": 15, "core": 85, "label": "GA 15 + Subject 85 = 100" },
+      "allowedSecondary": ["DA", "EC", "EE", "IN", "MA", "ST"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "PI",
+      "name": "Production & Industrial Engineering",
+      "category": "Core Engineering",
+      "sessions": ["PI"],
+      "markSplit": { "ga": 15, "maths": 13, "core": 72, "label": "GA 15 + Engg Maths 13 + Core Subject 72 = 100" },
+      "allowedSecondary": ["ME", "RA", "XE"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "RA",
+      "name": "Robotics & Automation",
+      "category": "Multi-Part Paper",
+      "isNew2027": true,
+      "sessions": ["RA"],
+      "markSplit": { "ga": 15, "partA": 60, "partB": 25, "label": "GA 15 + Part A Compulsory 60 + Part B1 Electrical / B2 Mechanical 25 = 100" },
+      "subOptions": ["Part B1: Electrical", "Part B2: Mechanical"],
+      "allowedSecondary": ["CS", "EC", "EE", "IN", "ME", "PI"],
+      "archiveRange": "New in 2027 (No prior PYQs)"
+    },
+    {
+      "code": "ST",
+      "name": "Statistics",
+      "category": "Direct Subject",
+      "sessions": ["ST"],
+      "markSplit": { "ga": 15, "core": 85, "label": "GA 15 + Subject 85 = 100" },
+      "allowedSecondary": ["CS", "DA", "MA", "PH", "XH"],
+      "archiveRange": "Since Launch (2019–2026)"
+    },
+    {
+      "code": "XE",
+      "name": "Engineering Sciences",
+      "category": "Sectional Choice",
+      "note": "Includes XE9 Textile Engg & Fibre Science (converted from TF in 2027).",
+      "sessions": ["XE"],
+      "markSplit": { "ga": 15, "partA": 15, "partB": 70, "label": "GA 15 + XE0 Engg Maths 15 + any TWO of XE1–XE9 (×35) = 100" },
+      "subOptions": [
+        "XE1: Fluid Mechanics",
+        "XE2: Materials Science",
+        "XE3: Solid Mechanics",
+        "XE4: Thermodynamics",
+        "XE5: Polymer Science & Engineering",
+        "XE6: Food Technology",
+        "XE7: Atmospheric & Oceanic Sciences",
+        "XE8: Energy Science",
+        "XE9: Textile Engg & Fibre Science [Converted from TF]"
+      ],
+      "allowedSecondary": ["AE", "CE", "CH", "CS", "CY", "DA", "ME", "MT", "NM", "PI"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    },
+    {
+      "code": "XH",
+      "name": "Humanities & Social Sciences",
+      "category": "Sectional Choice",
+      "sessions": ["XH"],
+      "markSplit": { "ga": 15, "partA": 25, "partB": 60, "label": "GA 15 + XH0 Reasoning & Comprehension 25 + ONE of XH1–XH6 = 100" },
+      "subOptions": [
+        "XH1: Economics",
+        "XH2: English",
+        "XH3: Linguistics",
+        "XH4: Philosophy",
+        "XH5: Psychology",
+        "XH6: Sociology"
+      ],
+      "allowedSecondary": ["ST"],
+      "archiveRange": "Since Launch (2021–2026)"
+    },
+    {
+      "code": "XL",
+      "name": "Life Sciences",
+      "category": "Sectional Choice",
+      "sessions": ["XL"],
+      "markSplit": { "ga": 15, "partA": 25, "partB": 60, "label": "GA 15 + XL0 Chemistry 25 + any TWO of XL1–XL5 (×30) = 100" },
+      "subOptions": [
+        "XL1: Biochemistry",
+        "XL2: Botany",
+        "XL3: Microbiology",
+        "XL4: Zoology",
+        "XL5: Food Technology"
+      ],
+      "allowedSecondary": ["AG", "BM", "BT", "CY", "EY"],
+      "archiveRange": "Up to 15 years (2012–2026)"
+    }
+  ]
+}

@@ -1,0 +1,425 @@
+{
+  "marks": 15,
+  "questions": 10,
+  "repeatRate": "20/20 sets (100%)",
+  "disclaimer": "This YouTube directory covers Reasoning and Non-Verbal foundations (supporting GATE Analytical & Spatial Aptitude and parallel Govt exams). GATE Verbal English and Quantitative Data Interpretation require dedicated practice slots.",
+  "optionalBaseReference": "Akash Sir (Vidyagram) — optional base reference",
+  "goldenRules": [
+    {
+      "number": "01",
+      "title": "Exact YouTube Search Template",
+      "detail": "Always search: \"[Topic Name] by [Teacher Name] basic playlist\" to jump straight to structured full lectures."
+    },
+    {
+      "number": "02",
+      "title": "1 Topic = 1 Teacher",
+      "detail": "Stick to a single teacher per topic to avoid mixing conflicting shortcut tricks and losing speed."
+    },
+    {
+      "number": "03",
+      "title": "Handwritten Short Notes",
+      "detail": "Keep concise formula sheets plus memorized alphabet place values (A=1 to Z=26) and opposite letter pairs."
+    },
+    {
+      "number": "04",
+      "title": "50–100 PYQs Immediately",
+      "detail": "Right after finishing a playlist topic, solve 50–100 previous-year questions to lock in accuracy and timing."
+    }
+  ],
+  "sections": [
+    {
+      "id": "ga-verbal",
+      "name": "Verbal Aptitude",
+      "weightNote": "Part of 15 Marks GA",
+      "items": [
+        { "id": "ga-v-1", "title": "Basic English Grammar (Tenses, Articles, Adjectives, Prepositions, Conjunctions)" },
+        { "id": "ga-v-2", "title": "Verb-Noun Agreement & Parts of Speech" },
+        { "id": "ga-v-3", "title": "Vocabulary: Words, Idioms & Phrases in Context" },
+        { "id": "ga-v-4", "title": "Reading Comprehension" },
+        { "id": "ga-v-5", "title": "Narrative Sequencing" }
+      ]
+    },
+    {
+      "id": "ga-quant",
+      "name": "Quantitative Aptitude",
+      "weightNote": "Part of 15 Marks GA",
+      "items": [
+        { "id": "ga-q-1", "title": "Data Interpretation: Bar Graphs, Pie Charts, 2D/3D Plots, Maps & Tables" },
+        { "id": "ga-q-2", "title": "Numerical Computation & Estimation: Ratios, Percentages & Powers" },
+        { "id": "ga-q-3", "title": "Exponents, Logarithms, Permutations & Combinations, Series" },
+        { "id": "ga-q-4", "title": "Mensuration & Geometry" },
+        { "id": "ga-q-5", "title": "Elementary Statistics & Probability" }
+      ]
+    },
+    {
+      "id": "ga-analytical",
+      "name": "Analytical Aptitude",
+      "weightNote": "Part of 15 Marks GA",
+      "items": [
+        { "id": "ga-a-1", "title": "Logic: Deduction & Induction" },
+        { "id": "ga-a-2", "title": "Analogy" },
+        { "id": "ga-a-3", "title": "Numerical Relations & Reasoning" }
+      ]
+    },
+    {
+      "id": "ga-spatial",
+      "name": "Spatial Aptitude",
+      "weightNote": "Part of 15 Marks GA",
+      "items": [
+        { "id": "ga-s-1", "title": "2D/3D Shape Transformation (Translation, Rotation, Scaling, Mirroring)" },
+        { "id": "ga-s-2", "title": "Assembling & Grouping of Shapes" },
+        { "id": "ga-s-3", "title": "Paper Folding, Cutting & Patterns in 2D/3D" }
+      ]
+    }
+  ],
+  "reasoningDirectory": [
+    {
+      "part": "Part 1: Verbal Reasoning",
+      "badge": "Reasoning & Govt Exams",
+      "topics": [
+        {
+          "id": "vr-1",
+          "name": "Coding-Decoding",
+          "teachers": [
+            "Vikramjeet Sir (Rankers Gurukul)",
+            "Piyush Varshney Sir (Piyush Varshney Reasoning)",
+            "Deepak Tirthyani Sir (Reasoning Life by Deepak Sir)",
+            "Arun Kumar Sir (Arun Sir Reasoning)",
+            "Sandeep Choudhary Sir (Rojgar with Ankit)"
+          ]
+        },
+        {
+          "id": "vr-2",
+          "name": "Analogy",
+          "teachers": [
+            "Vikramjeet Sir (Rankers Gurukul)",
+            "Vinay Tiwari Sir (SSC Adda247)",
+            "Deepak Tirthyani Sir (Reasoning Life by Deepak Sir)",
+            "Lalit Deshwal Sir (SSC Wallah)",
+            "Rahul Mishra Sir (Rojgar with Ankit)"
+          ]
+        },
+        {
+          "id": "vr-3",
+          "name": "Classification (Odd One Out)",
+          "teachers": [
+            "Atul Awasthi Sir (SSC Adda247)",
+            "Vikramjeet Sir (Rankers Gurukul)",
+            "Deepak Tirthyani Sir (Reasoning Life by Deepak Sir)",
+            "Sandeep Choudhary Sir (Rojgar with Ankit)",
+            "Lalit Deshwal Sir (SSC Wallah)"
+          ]
+        },
+        {
+          "id": "vr-4",
+          "name": "Number & Alphabet Series",
+          "teachers": [
+            "Piyush Varshney Sir",
+            "Vikramjeet Sir",
+            "Vinay Tiwari Sir",
+            "Deepak Tirthyani Sir",
+            "Arun Kumar Sir"
+          ]
+        },
+        {
+          "id": "vr-5",
+          "name": "Missing Number",
+          "teachers": [
+            "Vikramjeet Sir",
+            "Vinay Tiwari Sir",
+            "Deepak Tirthyani Sir",
+            "Atul Awasthi Sir (SSC Adda247)",
+            "Lalit Deshwal Sir (SSC Wallah)"
+          ]
+        },
+        {
+          "id": "vr-6",
+          "name": "Blood Relation",
+          "teachers": [
+            "Piyush Varshney Sir",
+            "Vikramjeet Sir",
+            "Saurav Singh Sir (Adda247)",
+            "Deepak Tirthyani Sir",
+            "Sandeep Choudhary Sir"
+          ]
+        },
+        {
+          "id": "vr-7",
+          "name": "Direction & Distance",
+          "teachers": [
+            "Arun Kumar Sir",
+            "Vikramjeet Sir",
+            "Piyush Varshney Sir",
+            "Saurav Singh Sir",
+            "Deepak Tirthyani Sir"
+          ]
+        },
+        {
+          "id": "vr-8",
+          "name": "Order & Ranking",
+          "teachers": [
+            "Piyush Varshney Sir",
+            "Vikramjeet Sir",
+            "Arun Kumar Sir",
+            "Saurav Singh Sir",
+            "Sandeep Choudhary Sir"
+          ]
+        },
+        {
+          "id": "vr-9",
+          "name": "Syllogism",
+          "teachers": [
+            "Piyush Varshney Sir (100/50 & Venn)",
+            "Ankush Lamba Sir (Banking Chronicle – Venn Diagram)",
+            "Vikramjeet Sir",
+            "Puneet Kumar Sharma Sir (Banking Wallah / Unacademy)",
+            "Deepak Tirthyani Sir"
+          ]
+        },
+        {
+          "id": "vr-10",
+          "name": "Venn Diagram",
+          "teachers": [
+            "Vikramjeet Sir",
+            "Deepak Tirthyani Sir",
+            "Atul Awasthi Sir",
+            "Sandeep Choudhary Sir",
+            "Lalit Deshwal Sir"
+          ]
+        },
+        {
+          "id": "vr-11",
+          "name": "Dice & Cube",
+          "teachers": [
+            "Piyush Varshney Sir",
+            "Vikramjeet Sir",
+            "Arun Kumar Sir",
+            "Atul Awasthi Sir",
+            "Deepak Tirthyani Sir"
+          ]
+        },
+        {
+          "id": "vr-12",
+          "name": "Calendar",
+          "teachers": [
+            "Piyush Varshney Sir",
+            "Vikramjeet Sir",
+            "Deepak Tirthyani Sir",
+            "Arun Kumar Sir",
+            "Atul Awasthi Sir"
+          ]
+        },
+        {
+          "id": "vr-13",
+          "name": "Clock",
+          "teachers": [
+            "Piyush Varshney Sir",
+            "Vikramjeet Sir",
+            "Deepak Tirthyani Sir",
+            "Arun Kumar Sir",
+            "Sandeep Choudhary Sir"
+          ]
+        },
+        {
+          "id": "vr-14",
+          "name": "Mathematical Operations (BODMAS)",
+          "teachers": [
+            "Vikramjeet Sir",
+            "Vinay Tiwari Sir",
+            "Deepak Tirthyani Sir",
+            "Lalit Deshwal Sir",
+            "Rahul Mishra Sir"
+          ]
+        },
+        {
+          "id": "vr-15",
+          "name": "Inequality",
+          "teachers": [
+            "Ankush Lamba Sir",
+            "Saurav Singh Sir",
+            "Puneet Kumar Sharma Sir",
+            "Piyush Varshney Sir",
+            "Sachin Modi Sir (Banking Wallah)"
+          ]
+        },
+        {
+          "id": "vr-16",
+          "name": "Seating Arrangement",
+          "teachers": [
+            "Ankush Lamba Sir (Thread/Basic Method)",
+            "Puneet Kumar Sharma Sir",
+            "Radhey Sir (Radhey Ki Reasoning)",
+            "Saurav Singh Sir",
+            "Deepak Tirthyani Sir"
+          ]
+        },
+        {
+          "id": "vr-17",
+          "name": "Puzzles",
+          "teachers": [
+            "Ankush Lamba Sir (1000 Puzzle Series)",
+            "Puneet Kumar Sharma Sir",
+            "Radhey Sir",
+            "Saurav Singh Sir",
+            "Sachin Modi Sir"
+          ]
+        },
+        {
+          "id": "vr-18",
+          "name": "Machine Input-Output",
+          "teachers": [
+            "Ankush Lamba Sir",
+            "Saurav Singh Sir",
+            "Piyush Varshney Sir",
+            "Sachin Modi Sir",
+            "Deepak Tirthyani Sir"
+          ]
+        },
+        {
+          "id": "vr-19",
+          "name": "Data Sufficiency",
+          "teachers": [
+            "Saurav Singh Sir",
+            "Ankush Lamba Sir",
+            "Deepak Tirthyani Sir",
+            "Sachin Modi Sir",
+            "Vikramjeet Sir"
+          ]
+        },
+        {
+          "id": "vr-20",
+          "name": "Alphabet Test, Dictionary & Word Formation",
+          "teachers": [
+            "Vikramjeet Sir",
+            "Piyush Varshney Sir",
+            "Deepak Tirthyani Sir",
+            "Sandeep Choudhary Sir",
+            "Atul Awasthi Sir"
+          ]
+        }
+      ]
+    },
+    {
+      "part": "Part 2: Analytical & Logical Reasoning",
+      "badge": "High GATE Analytical Overlap",
+      "topics": [
+        {
+          "id": "ar-1",
+          "name": "Statement & Assumption",
+          "teachers": [
+            "Piyush Varshney Sir",
+            "Deepak Tirthyani Sir",
+            "Vikramjeet Sir",
+            "Saurav Singh Sir",
+            "Arun Kumar Sir"
+          ]
+        },
+        {
+          "id": "ar-2",
+          "name": "Statement & Conclusion",
+          "teachers": [
+            "Piyush Varshney Sir",
+            "Vikramjeet Sir",
+            "Deepak Tirthyani Sir",
+            "Sachin Modi Sir",
+            "Sandeep Choudhary Sir"
+          ]
+        },
+        {
+          "id": "ar-3",
+          "name": "Statement & Arguments",
+          "teachers": [
+            "Piyush Varshney Sir",
+            "Deepak Tirthyani Sir",
+            "Arun Kumar Sir",
+            "Saurav Singh Sir",
+            "Vikramjeet Sir"
+          ]
+        },
+        {
+          "id": "ar-4",
+          "name": "Course of Action",
+          "teachers": [
+            "Piyush Varshney Sir",
+            "Deepak Tirthyani Sir",
+            "Sachin Modi Sir",
+            "Vikramjeet Sir",
+            "Saurav Singh Sir"
+          ]
+        },
+        {
+          "id": "ar-5",
+          "name": "Cause & Effect",
+          "teachers": [
+            "Deepak Tirthyani Sir",
+            "Piyush Varshney Sir",
+            "Saurav Singh Sir",
+            "Arun Kumar Sir",
+            "Sachin Modi Sir"
+          ]
+        }
+      ]
+    },
+    {
+      "part": "Part 3: Non-Verbal / Visual Reasoning",
+      "badge": "Direct GATE Spatial Aptitude Relevance",
+      "topics": [
+        {
+          "id": "nv-1",
+          "name": "Counting of Figures",
+          "teachers": [
+            "Vikramjeet Sir",
+            "Deepak Tirthyani Sir",
+            "Piyush Varshney Sir",
+            "Atul Awasthi Sir",
+            "Sandeep Choudhary Sir"
+          ]
+        },
+        {
+          "id": "nv-2",
+          "name": "Mirror & Water Image",
+          "teachers": [
+            "Vikramjeet Sir",
+            "Vinay Tiwari Sir",
+            "Deepak Tirthyani Sir",
+            "Lalit Deshwal Sir",
+            "Sandeep Choudhary Sir"
+          ]
+        },
+        {
+          "id": "nv-3",
+          "name": "Paper Folding & Cutting",
+          "teachers": [
+            "Vikramjeet Sir",
+            "Deepak Tirthyani Sir",
+            "Vinay Tiwari Sir",
+            "Arun Kumar Sir",
+            "Rahul Mishra Sir"
+          ]
+        },
+        {
+          "id": "nv-4",
+          "name": "Embedded Figures",
+          "teachers": [
+            "Vikramjeet Sir",
+            "Atul Awasthi Sir",
+            "Deepak Tirthyani Sir",
+            "Lalit Deshwal Sir",
+            "Sandeep Choudhary Sir"
+          ]
+        },
+        {
+          "id": "nv-5",
+          "name": "Figure Series, Analogy & Completion",
+          "teachers": [
+            "Vikramjeet Sir",
+            "Vinay Tiwari Sir",
+            "Deepak Tirthyani Sir",
+            "Lalit Deshwal Sir",
+            "Saurabh Sir (Testbook SuperCoaching)"
+          ]
+        }
+      ]
+    }
+  ]
+}

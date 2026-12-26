@@ -1,0 +1,123 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import type { GACommonData, GateMeta, PaperDataset } from '../types';
+import { classifyTimeBucket, computeDaysLeft, generateAdaptiveSchedule, selectTopicsForSchedule } from './scheduler';
+import { computeProgressStats } from './progress';
+import { buildTemplatePaperDataset, computeTwoPaperDeduplication } from './branchDefaults';
+import { parseImportedProgressJson, updateStreakOnCompletion } from './storage';
+import { buildYouTubeQueryText, buildYouTubeSearchUrl } from './youtube';
+
+const meta: GateMeta = JSON.parse(fs.readFileSync(path.resolve('public/data/gate2027_meta.json'), 'utf8'));
+const csData: PaperDataset = JSON.parse(fs.readFileSync(path.resolve('public/data/papers/cs.json'), 'utf8'));
+const gaData: GACommonData = JSON.parse(fs.readFileSync(path.resolve('public/data/ga_common.json'), 'utf8'));
+
+test('dataset integrity: 30 GATE 2027 papers and 60 CS subtopics with exact level counts', () => {
+  assert.equal(meta.papers.length, 30);
+  assert.equal(csData.topics.length, 60);
+  assert.equal(csData.topics.filter((t) => t.level === 'L1').length, 22);
+  assert.equal(csData.topics.filter((t) => t.level === 'L2').length, 21);
+  assert.equal(csData.topics.filter((t) => t.level === 'L3').length, 11);
+  assert.equal(csData.topics.filter((t) => t.level === 'L4').length, 6);
+  assert.equal(csData.topics.filter((t) => t.level === 'L5').length, 0);
+  assert.equal(csData.topics.filter((t) => t.recent8of8).length, 11);
+  assert.equal(csData.topics.filter((t) => t.retired).length, 3);
+});
+
+test('time bucket classification handles all 4 adaptive regimes', () => {
+  assert.equal(classifyTimeBucket(7).bucket, 'emergency');
+  assert.equal(classifyTimeBucket(21).bucket, 'emergency');
+  assert.equal(classifyTimeBucket(42).bucket, 'short');
+  assert.equal(classifyTimeBucket(90).bucket, 'medium');
+  assert.equal(classifyTimeBucket(180).bucket, 'long');
+});
+
+test('emergency crunch scheduler excludes L3, L4, cooling, and retired topics', () => {
+  const { selected } = selectTopicsForSchedule(csData.topics, 'emergency', 'safe', false);
+  assert.ok(selected.length > 0);
+  assert.equal(selected.some((t) => t.retired), false);
+  assert.equal(selected.some((t) => t.level === 'L3' || t.level === 'L4'), false);
+  assert.equal(selected.filter((t) => t.recent8of8).length, 11);
+});
+
+test('generateAdaptiveSchedule rebalances remaining hours when topic is completed', () => {
+  const now = new Date('2026-12-26T00:00:00');
+  const base = generateAdaptiveSchedule({
+    dataset: csData,
+    gaData,
+    targetDateIso: '2027-02-06',
+    dailyHours: 5,
+    targetMode: 'safe',
+    prepLevel: 'intermediate',
+    showRetired: false,
+    completedTopicIds: {},
+    completedGaIds: {},
+    now,
+  });
+  const after = generateAdaptiveSchedule({
+    dataset: csData,
+    gaData,
+    targetDateIso: '2027-02-06',
+    dailyHours: 5,
+    targetMode: 'safe',
+    prepLevel: 'intermediate',
+    showRetired: false,
+    completedTopicIds: { 'cs-1': true, 'cs-2': true },
+    completedGaIds: {},
+    now,
+  });
+  assert.equal(base.daysLeft, 42);
+  assert.equal(base.bucket, 'short');
+  assert.ok(after.remainingWorkHours < base.remainingWorkHours);
+});
+
+test('progress stats exclude retired topics from active denominator', () => {
+  const stats = computeProgressStats(csData, gaData, { 'cs-1': true, 'cs-56': true }, { 'ga-v-1': true });
+  assert.equal(stats.activeTotal, 57);
+  assert.equal(stats.retiredCount, 3);
+  assert.equal(stats.activeDone, 1);
+  assert.equal(stats.gaDone, 1);
+  assert.ok(stats.mustDoTotal >= 22);
+});
+
+test('two-paper deduplication identifies shared GA and overlapping Maths', () => {
+  const cs = meta.papers.find((p) => p.code === 'CS')!;
+  const da = meta.papers.find((p) => p.code === 'DA')!;
+  const xh = meta.papers.find((p) => p.code === 'XH')!;
+  const csDa = computeTwoPaperDeduplication(cs, da);
+  assert.equal(csDa.sharedSections.length, 2);
+  const csXh = computeTwoPaperDeduplication(cs, xh);
+  assert.equal(csXh.sharedSections.length, 1);
+});
+
+test('template generator keeps non-CS branches honest without fake PYQ stats', () => {
+  const ra = meta.papers.find((p) => p.code === 'RA')!;
+  const ds = buildTemplatePaperDataset(ra);
+  assert.equal(ds.isVerified, false);
+  assert.ok(ds.topics.every((t) => t.chancePct === 0 && t.hits === 0));
+});
+
+test('storage streak and JSON import validation work reliably', () => {
+  assert.deepEqual(updateStreakOnCompletion(0, '', '2026-12-26'), { streakDays: 1, lastStudyDate: '2026-12-26' });
+  assert.deepEqual(updateStreakOnCompletion(3, '2026-12-25', '2026-12-26'), { streakDays: 4, lastStudyDate: '2026-12-26' });
+  assert.deepEqual(updateStreakOnCompletion(5, '2026-12-20', '2026-12-26'), { streakDays: 1, lastStudyDate: '2026-12-26' });
+  const bad = parseImportedProgressJson('not json');
+  assert.equal(bad.ok, false);
+  const good = parseImportedProgressJson(JSON.stringify({ state: { primaryBranch: 'DA', dailyHours: 6, completedTopicIds: { 'cs-1': true } } }));
+  assert.equal(good.ok, true);
+  if (good.ok) {
+    assert.equal(good.state.primaryBranch, 'DA');
+    assert.equal(good.state.dailyHours, 6);
+  }
+});
+
+test('youtube query generator strips parenthetical channel notes cleanly', () => {
+  const q = buildYouTubeQueryText('Syllogism', 'Piyush Varshney Sir (100/50 & Venn)');
+  assert.equal(q, 'Syllogism by Piyush Varshney Sir basic playlist');
+  assert.ok(buildYouTubeSearchUrl('Syllogism', 'Piyush Varshney Sir (100/50 & Venn)').startsWith('https://www.youtube.com/results?search_query='));
+});
+
+test('computeDaysLeft never returns zero or negative', () => {
+  assert.equal(computeDaysLeft('2020-01-01', new Date('2026-12-26T00:00:00')), 1);
+});

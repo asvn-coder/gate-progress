@@ -1,0 +1,36 @@
+{
+  "code": "TEMPLATE",
+  "name": "Replace with Full Paper Name (e.g., Data Science & AI)",
+  "isVerified": false,
+  "verification": {
+    "title": "Upload Branch PYQ Audit JSON",
+    "totalPdfs": 0,
+    "yearSpan": "Source Needed",
+    "totalPages": 0,
+    "totalSizeMb": 0,
+    "textPdfs": 0,
+    "scannedVisualAudits": [],
+    "uniqueQuestions": 0,
+    "denominatorSets": 0,
+    "deduplicationNote": "Add your audited PYQ dataset details here.",
+    "excludedMissingYears": [],
+    "gaTrackingNote": "General Aptitude (15 marks) is tracked separately in the GA Hub.",
+    "recentEraSets": []
+  },
+  "topics": [
+    {
+      "id": "branch-1",
+      "rank": 1,
+      "subject": "Engineering Mathematics",
+      "title": "Linear Algebra, Calculus & Probability (Replace with official branch syllabus)",
+      "hits": 0,
+      "totalSets": 0,
+      "chancePct": 0,
+      "level": "L1",
+      "recent8of8": false,
+      "recentLabel": "Source Needed",
+      "statusTag": "Template",
+      "estHours": 6
+    }
+  ]
+}

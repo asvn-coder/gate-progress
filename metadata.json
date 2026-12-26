@@ -1,0 +1,6 @@
+{
+  "name": "GATE 2027 Prep Hub",
+  "description": "Backend-free, offline-first PWA study hub for all 30 GATE 2027 test papers with verified CS 2010-2026 PYQ frequency blueprint, adaptive scheduler, General Aptitude YouTube hub, archive tracker, and career overlap matrix.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
