@@ -357,13 +357,20 @@ export default function App() {
 
   const sidebarControls = (
     <div className="flex flex-col h-full">
-      <div className="p-5 border-b border-slate-200 dark:border-slate-800">
-        <span className="font-display text-lg font-extrabold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap block">
-          GATE 2027 Prep Hub
-        </span>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          All 30 papers · Offline PWA
-        </p>
+      <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+        <img
+          src="./pwa-192x192.png"
+          alt="GATE CS icon"
+          className="h-9 w-9 rounded-lg shrink-0 border border-slate-200 dark:border-slate-700"
+        />
+        <div className="min-w-0">
+          <span className="font-display text-base font-extrabold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap block leading-tight">
+            GATE CS
+          </span>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+            GATE 2027 · Offline PWA
+          </p>
+        </div>
       </div>
 
       {/* Primary & 2nd Paper Selectors */}
@@ -540,9 +547,6 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <div className="lg:hidden">
-              <PWAInstallButton compact />
-            </div>
             <button
               type="button"
               onClick={() => setShowSearchModal(true)}

@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Check, Copy, Download, Search, Share, ShieldCheck, Smartphone, WifiOff, X } from 'lucide-react';
+import { Check, Copy, Download, ExternalLink, Search, Share, ShieldCheck, Smartphone, WifiOff, X } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 import type { CareerData, GACommonData, NavTab, PaperDataset } from '../types';
@@ -18,30 +18,255 @@ export function OfflineIndicator() {
   );
 }
 
-export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
-  const { isInstallable, isInstalled, isIOS, isInIframe, swReady, install } = usePWAInstall();
-  const [showGuide, setShowGuide] = useState(false);
+function InstallGuideModal({
+  open,
+  onClose,
+  isIOS,
+  isAndroid,
+  isInAppBrowser,
+  isInIframe,
+  swReady,
+  apkDownloadUrl,
+  onDownloadApk,
+}: {
+  open: boolean;
+  onClose: () => void;
+  isIOS: boolean;
+  isAndroid: boolean;
+  isInAppBrowser: boolean;
+  isInIframe: boolean;
+  swReady: boolean;
+  apkDownloadUrl: string | null;
+  onDownloadApk: () => void;
+}) {
   const [copied, setCopied] = useState(false);
 
-  if (isInstalled) return null;
+  if (!open) return null;
 
-  const handleClick = async () => {
-    if (isInstallable) {
-      await install();
-    } else {
-      setShowGuide(true);
-    }
-  };
+  const appUrl =
+    typeof window !== 'undefined' ? window.location.origin + window.location.pathname : '';
 
   const handleCopyUrl = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(appUrl || window.location.href);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      window.setTimeout(() => setCopied(false), 2200);
     } catch {
       setCopied(false);
     }
   };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="install-guide-title"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-md rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl space-y-4"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header with exact home-screen icon preview */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <img
+              src="./pwa-192x192.png"
+              alt="GATE CS app icon"
+              className="h-11 w-11 rounded-xl shrink-0 border border-slate-200 dark:border-slate-700"
+            />
+            <div className="min-w-0">
+              <h2 id="install-guide-title" className="text-base font-semibold text-slate-900 dark:text-slate-100 leading-tight">
+                Download GATE CS
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Home screen icon · {swReady ? 'Offline ready' : 'Preparing offline'}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="p-1.5 -mr-1 -mt-1 rounded-md text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            aria-label="Close install guide"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        {/* Instant 1-click APK button whenever release is published */}
+        {!isIOS && apkDownloadUrl && (
+          <button
+            type="button"
+            onClick={() => {
+              onDownloadApk();
+              onClose();
+            }}
+            className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#0F4C81] dark:bg-blue-600 py-2.5 px-4 text-sm font-semibold text-white hover:bg-[#0B3A63] dark:hover:bg-blue-500 transition-colors cursor-pointer"
+          >
+            <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Download GATE-CS.apk</span>
+          </button>
+        )}
+
+        {/* Context blocker warning when browser hides 1-tap prompt */}
+        {(isInIframe || isInAppBrowser) && !apkDownloadUrl && (
+          <div className="rounded-lg border border-amber-300 dark:border-amber-800/80 bg-amber-50 dark:bg-amber-950/35 p-3.5 space-y-2.5 text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
+            <p className="font-semibold">
+              {isInIframe
+                ? 'Direct APK auto-build ready — push to GitHub'
+                : 'In-app browser mein install block hota hai'}
+            </p>
+            <p>
+              {isInIframe
+                ? 'Direct 1-click GATE-CS.apk download workflow add ho chuka hai. GitHub par push karte hi (~1 min mein) yahi button seedha GATE-CS.apk download karega.'
+                : 'WhatsApp / Instagram / Telegram browser install support nahi karta. Menu (⋮) → Open in Chrome / Safari tap karo.'}
+            </p>
+            <button
+              type="button"
+              onClick={handleCopyUrl}
+              className="inline-flex items-center gap-1.5 rounded-md bg-amber-900 dark:bg-amber-500 px-3 py-1.5 text-xs font-semibold text-white dark:text-slate-950 hover:opacity-90 cursor-pointer"
+            >
+              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              {copied ? 'Link copied!' : 'Copy App Link'}
+            </button>
+          </div>
+        )}
+
+        {/* Crisp step-by-step instruction */}
+        <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 p-3.5 space-y-2.5 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+          {isIOS ? (
+            <>
+              <p className="font-semibold text-slate-900 dark:text-slate-100">iPhone / iPad (Safari)</p>
+              <ol className="space-y-1.5 list-decimal list-inside">
+                <li>
+                  Safari mein neeche{' '}
+                  <Share className="h-3.5 w-3.5 inline -mt-0.5 text-blue-600 dark:text-blue-400" aria-hidden="true" />{' '}
+                  <strong>Share</strong> tap karo.
+                </li>
+                <li>
+                  <strong>Add to Home Screen</strong> choose karo.
+                </li>
+                <li>
+                  Upar <strong>Add</strong> dabao — screen par <strong>GATE CS</strong> icon aa jayega.
+                </li>
+              </ol>
+            </>
+          ) : isAndroid ? (
+            <>
+              <p className="font-semibold text-slate-900 dark:text-slate-100">Android (Chrome / Edge)</p>
+              <ol className="space-y-1.5 list-decimal list-inside">
+                <li>
+                  Chrome ke upar right mein <strong>3 dots (⋮)</strong> tap karo.
+                </li>
+                <li>
+                  <strong>Install app</strong> ya <strong>Add to Home screen</strong> choose karo.
+                </li>
+                <li>
+                  <strong>Install</strong> dabao — home screen par <strong>GATE CS</strong> icon aa jayega.
+                </li>
+              </ol>
+            </>
+          ) : (
+            <>
+              <p className="font-semibold text-slate-900 dark:text-slate-100">Direct APK / Browser Install</p>
+              <ol className="space-y-1.5 list-decimal list-inside">
+                <li>
+                  <strong>Android APK:</strong> GitHub par push hone ke baad yahi button seedha <strong>GATE-CS.apk</strong> download karega.
+                </li>
+                <li>
+                  <strong>Laptop Chrome / Edge:</strong> <strong>gate-progress.vercel.app</strong> kholo aur address bar mein <strong>Install</strong> icon (⊕) click karo.
+                </li>
+                <li>
+                  <strong>iPhone (Safari):</strong> <strong>Share</strong> → <strong>Add to Home Screen</strong>.
+                </li>
+              </ol>
+            </>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800">
+          <a
+            href="https://github.com/asvn-coder/gate-progress/releases"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 font-medium text-[#0F4C81] dark:text-blue-400 hover:underline pt-2"
+          >
+            <span>APK Releases page</span>
+            <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+          </a>
+          <button
+            type="button"
+            onClick={handleCopyUrl}
+            className="inline-flex items-center gap-1 font-medium text-slate-700 dark:text-slate-300 hover:text-[#0F4C81] dark:hover:text-blue-400 cursor-pointer pt-2"
+          >
+            {copied ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
+            <span>{copied ? 'Copied!' : 'Copy URL'}</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={onClose}
+          className={`w-full rounded-lg py-2.5 text-sm font-semibold transition-colors cursor-pointer ${
+            apkDownloadUrl && !isIOS
+              ? 'border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+              : 'bg-[#0F4C81] dark:bg-blue-600 text-white hover:bg-[#0B3A63] dark:hover:bg-blue-500'
+          }`}
+        >
+          {apkDownloadUrl && !isIOS ? 'Close' : 'Samajh gaya'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
+  const {
+    isInstallable,
+    isInstalled,
+    isIOS,
+    isAndroid,
+    isInAppBrowser,
+    isInIframe,
+    swReady,
+    apkDownloadUrl,
+    install,
+    refreshAndDownloadApk,
+  } = usePWAInstall();
+  const [showGuide, setShowGuide] = useState(false);
+
+  if (isInstalled) return null;
+
+  const handleClick = async () => {
+    // 1. Direct 1-click APK download when published (Android or iframe preview)
+    if (!isIOS && apkDownloadUrl && (isAndroid || isInIframe || !isInstallable)) {
+      await refreshAndDownloadApk();
+      return;
+    }
+    // 2. Native 1-tap PWA install when browser prompt is ready
+    if (isInstallable) {
+      const outcome = await install();
+      if (outcome !== 'unavailable') return;
+    }
+    // 3. Last-second live check for newly published APK before falling back to guide
+    if (!isIOS) {
+      const downloaded = await refreshAndDownloadApk();
+      if (downloaded) return;
+    }
+    setShowGuide(true);
+  };
+
+  const label = compact
+    ? apkDownloadUrl && !isIOS
+      ? 'Download'
+      : 'Install'
+    : apkDownloadUrl && !isIOS
+      ? 'Download GATE CS APK'
+      : isIOS
+        ? 'Install on iOS'
+        : 'Download / Install App';
 
   return (
     <>
@@ -53,118 +278,42 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
             ? 'px-3 py-1.5 text-xs bg-[#0F4C81] text-white hover:bg-[#0B3A63] dark:bg-blue-600 dark:hover:bg-blue-500'
             : 'w-full px-3.5 py-2.5 text-xs bg-[#0F4C81] text-white hover:bg-[#0B3A63] dark:bg-blue-600 dark:hover:bg-blue-500'
         }`}
-        aria-label="Install GATE CS app"
+        aria-label={label}
       >
         <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span>{compact ? 'Install' : isIOS ? 'Install on iOS' : 'Install GATE CS'}</span>
+        <span>{label}</span>
       </button>
 
-      {showGuide && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="install-guide-title"
-          onClick={() => setShowGuide(false)}
-        >
-          <div
-            className="w-full max-w-md rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <Smartphone className="h-5 w-5 text-[#0F4C81] dark:text-blue-400" aria-hidden="true" />
-                <h2 id="install-guide-title" className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                  Install GATE CS
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowGuide(false)}
-                className="p-1 rounded-md text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                aria-label="Close install guide"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
-              {isInIframe && (
-                <div className="rounded-lg border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/30 p-3 space-y-2 text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
-                  <p className="font-semibold">
-                    Browser iframe block: Open in a standalone tab to install
-                  </p>
-                  <p>
-                    Chrome / Android do not show the 1-click PWA install popup inside an embedded preview frame. Open this app directly in your browser tab, then click <strong>Install App</strong> (or Chrome ⋮ → <strong>Install app</strong>).
-                  </p>
-                  <button
-                    type="button"
-                    onClick={handleCopyUrl}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-amber-300 dark:border-amber-800 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-200 hover:bg-amber-100/60 dark:hover:bg-amber-950/50 cursor-pointer"
-                  >
-                    {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
-                    {copied ? 'Link copied' : 'Copy app link'}
-                  </button>
-                </div>
-              )}
-
-              {isIOS ? (
-                <div className="space-y-2">
-                  <p className="font-medium text-slate-900 dark:text-slate-100">iPhone / iPad (Safari)</p>
-                  <ol className="space-y-1.5 text-xs leading-relaxed">
-                    <li className="flex items-center gap-1.5">
-                      <span>1. Tap the</span>
-                      <Share className="h-3.5 w-3.5 inline text-blue-600 dark:text-blue-400" aria-hidden="true" />
-                      <strong>Share</strong>
-                      <span>button in Safari.</span>
-                    </li>
-                    <li>2. Scroll down and tap <strong>Add to Home Screen</strong>.</li>
-                    <li>3. Tap <strong>Add</strong> — works offline after first load.</li>
-                  </ol>
-                </div>
-              ) : (
-                <div className="space-y-2 text-xs leading-relaxed">
-                  <p>
-                    <strong>Android Chrome / Edge:</strong> Open the browser menu (⋮) and choose{' '}
-                    <strong>Install app</strong> or <strong>Add to Home screen</strong>.
-                  </p>
-                  <p>
-                    <strong>Desktop Chrome / Edge:</strong> Click the install icon (⊕) on the right side of the address bar, or menu (⋮) → <strong>Install GATE CS</strong>.
-                  </p>
-                  <p>
-                    <strong>iPhone / iPad (Safari):</strong> Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.
-                  </p>
-                </div>
-              )}
-              <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
-                <span>Offline engine: {swReady ? 'Active & ready' : 'Activating…'}</span>
-                <button
-                  type="button"
-                  onClick={handleCopyUrl}
-                  className="text-[#0F4C81] dark:text-blue-400 hover:underline font-medium cursor-pointer"
-                >
-                  {copied ? 'Copied URL' : 'Copy URL'}
-                </button>
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                All progress stays locally on your device. Use Export / Import JSON anytime to move data between phone and laptop.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowGuide(false)}
-              className="mt-5 w-full rounded-lg bg-slate-900 dark:bg-slate-100 py-2 text-sm font-medium text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-white transition-colors cursor-pointer"
-            >
-              Got it
-            </button>
-          </div>
-        </div>
-      )}
+      <InstallGuideModal
+        open={showGuide}
+        onClose={() => setShowGuide(false)}
+        isIOS={isIOS}
+        isAndroid={isAndroid}
+        isInAppBrowser={isInAppBrowser}
+        isInIframe={isInIframe}
+        swReady={swReady}
+        apkDownloadUrl={apkDownloadUrl}
+        onDownloadApk={() => {
+          void refreshAndDownloadApk();
+        }}
+      />
     </>
   );
 }
 
 export function MobileInstallBanner() {
-  const { isInstalled, isInstallable, isIOS, install } = usePWAInstall();
+  const {
+    isInstalled,
+    isInstallable,
+    isIOS,
+    isAndroid,
+    isInAppBrowser,
+    isInIframe,
+    swReady,
+    apkDownloadUrl,
+    install,
+    refreshAndDownloadApk,
+  } = usePWAInstall();
   const [dismissed, setDismissed] = useState(() => {
     try {
       return sessionStorage.getItem('gate2027_install_banner_dismissed') === '1';
@@ -184,28 +333,44 @@ export function MobileInstallBanner() {
   };
 
   const handleAction = async () => {
-    if (isInstallable) {
-      await install();
-    } else {
-      setShowGuide(true);
+    if (!isIOS && apkDownloadUrl && (isAndroid || isInIframe || !isInstallable)) {
+      await refreshAndDownloadApk();
+      return;
     }
+    if (isInstallable) {
+      const outcome = await install();
+      if (outcome !== 'unavailable') return;
+    }
+    if (!isIOS) {
+      const downloaded = await refreshAndDownloadApk();
+      if (downloaded) return;
+    }
+    setShowGuide(true);
   };
+
+  const showApkReady = Boolean(apkDownloadUrl) && !isIOS;
 
   return (
     <>
       <div className="lg:hidden bg-blue-50 dark:bg-blue-950/40 border-b border-blue-200/80 dark:border-blue-900/60 px-4 py-2.5 flex items-center justify-between gap-2.5 no-print">
         <div className="flex items-center gap-2.5 min-w-0">
-          <Smartphone className="h-4 w-4 text-[#0F4C81] dark:text-blue-400 shrink-0" aria-hidden="true" />
+          <img
+            src="./pwa-192x192.png"
+            alt="GATE CS icon"
+            className="h-8 w-8 rounded-lg shrink-0 border border-blue-200/80 dark:border-blue-800/80"
+          />
           <div className="min-w-0">
             <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
-              Install GATE CS App
+              GATE CS App
             </p>
             <p className="text-[11px] text-slate-600 dark:text-slate-400 truncate">
-              {isInstallable
-                ? '1-tap home screen icon · offline'
-                : isIOS
-                  ? 'Add GATE CS to Home Screen'
-                  : 'Home screen icon · offline ready'}
+              {showApkReady
+                ? 'Direct Android APK download'
+                : isInstallable
+                  ? '1-tap install · offline icon'
+                  : isIOS
+                    ? 'Add to Home Screen'
+                    : 'Home screen icon · offline'}
             </p>
           </div>
         </div>
@@ -213,10 +378,14 @@ export function MobileInstallBanner() {
           <button
             type="button"
             onClick={handleAction}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#0F4C81] dark:bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F4C81] dark:bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
           >
-            <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            {isInstallable ? 'Install' : 'How to Install'}
+            {showApkReady || isInstallable ? (
+              <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            ) : (
+              <Smartphone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            )}
+            <span>{showApkReady ? 'Download' : 'Install'}</span>
           </button>
           <button
             type="button"
@@ -229,55 +398,19 @@ export function MobileInstallBanner() {
         </div>
       </div>
 
-      {showGuide && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="mobile-install-guide-title"
-          onClick={() => setShowGuide(false)}
-        >
-          <div
-            className="w-full max-w-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-xl space-y-3"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <h2 id="mobile-install-guide-title" className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                Mobile par Install kaise karein
-              </h2>
-              <button
-                type="button"
-                onClick={() => setShowGuide(false)}
-                className="p-1 rounded-md text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-                aria-label="Close mobile install guide"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              <p>
-                <strong>Android (Chrome):</strong> Upar right mein <strong>3 dots (⋮)</strong> tap karo →{' '}
-                <strong>&ldquo;Install app&rdquo;</strong> ya <strong>&ldquo;Add to Home screen&rdquo;</strong> choose karo. App phone mein icon ke saath download ho jayegi.
-              </p>
-              <p>
-                <strong>iPhone / iPad (Safari):</strong> Neeche{' '}
-                <Share className="h-3.5 w-3.5 inline text-blue-600 dark:text-blue-400" aria-hidden="true" />{' '}
-                <strong>Share</strong> icon tap karo → <strong>&ldquo;Add to Home Screen&rdquo;</strong> → <strong>Add</strong>.
-              </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
-                Note: Agar aap ye link WhatsApp/Instagram in-app browser mein khole ho, to pehle <strong>Open in Chrome / Safari</strong> karo.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowGuide(false)}
-              className="w-full rounded-lg bg-[#0F4C81] dark:bg-blue-600 py-2 text-xs font-semibold text-white cursor-pointer"
-            >
-              Got it
-            </button>
-          </div>
-        </div>
-      )}
+      <InstallGuideModal
+        open={showGuide}
+        onClose={() => setShowGuide(false)}
+        isIOS={isIOS}
+        isAndroid={isAndroid}
+        isInAppBrowser={isInAppBrowser}
+        isInIframe={isInIframe}
+        swReady={swReady}
+        apkDownloadUrl={apkDownloadUrl}
+        onDownloadApk={() => {
+          void refreshAndDownloadApk();
+        }}
+      />
     </>
   );
 }

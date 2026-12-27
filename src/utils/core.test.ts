@@ -8,6 +8,7 @@ import { computeProgressStats } from './progress';
 import { buildTemplatePaperDataset, computeTwoPaperDeduplication } from './branchDefaults';
 import { parseImportedProgressJson, updateStreakOnCompletion } from './storage';
 import { buildYouTubeQueryText, buildYouTubeSearchUrl } from './youtube';
+import { detectInstallEnvironment, findApkAssetUrl } from './pwa';
 
 const meta: GateMeta = JSON.parse(fs.readFileSync(path.resolve('public/data/gate2027_meta.json'), 'utf8'));
 const csData: PaperDataset = JSON.parse(fs.readFileSync(path.resolve('public/data/papers/cs.json'), 'utf8'));
@@ -143,4 +144,48 @@ test('official CS 2027 syllabus has 10 sections, unique micro-topic IDs, and rev
       assert.ok(t.name.trim().length > 0 && t.channel.trim().length > 0 && t.focus.trim().length > 0);
     }
   }
+});
+
+test('detectInstallEnvironment identifies Android, iOS, in-app browsers, and iframes', () => {
+  const androidChrome = detectInstallEnvironment(
+    'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/126.0.0.0 Mobile Safari/537.36',
+    false
+  );
+  assert.equal(androidChrome.isAndroid, true);
+  assert.equal(androidChrome.isIOS, false);
+  assert.equal(androidChrome.isInAppBrowser, false);
+  assert.equal(androidChrome.isInIframe, false);
+
+  const iosSafari = detectInstallEnvironment(
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 Version/17.5 Mobile/15E148 Safari/604.1',
+    false
+  );
+  assert.equal(iosSafari.isIOS, true);
+  assert.equal(iosSafari.isAndroid, false);
+  assert.equal(iosSafari.isInAppBrowser, false);
+
+  const igAndroid = detectInstallEnvironment(
+    'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Instagram 320.0.0 Mobile Safari/537.36',
+    true
+  );
+  assert.equal(igAndroid.isInAppBrowser, true);
+  assert.equal(igAndroid.isInIframe, true);
+});
+
+test('findApkAssetUrl extracts signed APK release link from GitHub API payloads', () => {
+  assert.equal(findApkAssetUrl([]), null);
+  assert.equal(findApkAssetUrl({ assets: [] }), null);
+  assert.equal(
+    findApkAssetUrl([
+      {
+        assets: [
+          {
+            name: 'GATE-CS.apk',
+            browser_download_url: 'https://github.com/asvn-coder/gate-progress/releases/download/gate-cs-apk/GATE-CS.apk',
+          },
+        ],
+      },
+    ]),
+    'https://github.com/asvn-coder/gate-progress/releases/download/gate-cs-apk/GATE-CS.apk'
+  );
 });
