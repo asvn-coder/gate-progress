@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.4.1",
   "releasedAt": "2026-12-27",
-  "summary": "Cleaner layout, clearer Study Plan, separate Full Syllabus & Repeated Topics sections, stronger Progress view, and automatic in-app refresh updates."
+  "summary": "Fixed B.Tech Exam Planner date & days math (no fake default 10-day Balanced Plan, exact weekday dates, custom days input, Exam Day row), removed Labs clutter, and added solid mobile bottom scroll clearance."
 }
