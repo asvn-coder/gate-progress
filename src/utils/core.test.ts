@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import type { GACommonData, GateMeta, PaperDataset } from '../types';
+import type { GACommonData, GateMeta, OfficialSyllabusData, PaperDataset } from '../types';
 import { classifyTimeBucket, computeDaysLeft, generateAdaptiveSchedule, selectTopicsForSchedule } from './scheduler';
 import { computeProgressStats } from './progress';
 import { buildTemplatePaperDataset, computeTwoPaperDeduplication } from './branchDefaults';
@@ -12,6 +12,7 @@ import { buildYouTubeQueryText, buildYouTubeSearchUrl } from './youtube';
 const meta: GateMeta = JSON.parse(fs.readFileSync(path.resolve('public/data/gate2027_meta.json'), 'utf8'));
 const csData: PaperDataset = JSON.parse(fs.readFileSync(path.resolve('public/data/papers/cs.json'), 'utf8'));
 const gaData: GACommonData = JSON.parse(fs.readFileSync(path.resolve('public/data/ga_common.json'), 'utf8'));
+const csSyllabus: OfficialSyllabusData = JSON.parse(fs.readFileSync(path.resolve('public/data/cs_syllabus_2027.json'), 'utf8'));
 
 test('dataset integrity: 30 GATE 2027 papers and 60 CS subtopics with exact level counts', () => {
   assert.equal(meta.papers.length, 30);
@@ -120,4 +121,26 @@ test('youtube query generator strips parenthetical channel notes cleanly', () =>
 
 test('computeDaysLeft never returns zero or negative', () => {
   assert.equal(computeDaysLeft('2020-01-01', new Date('2026-12-26T00:00:00')), 1);
+});
+
+test('official CS 2027 syllabus has 10 sections, unique micro-topic IDs, and revision markers', () => {
+  assert.equal(csSyllabus.code, 'CS');
+  assert.equal(csSyllabus.sections.length, 10);
+  const allIds = csSyllabus.sections.flatMap((s) => s.units.flatMap((u) => u.items.map((i) => i.id)));
+  assert.ok(allIds.length > 50);
+  assert.equal(new Set(allIds).size, allIds.length);
+  const revisedNums = csSyllabus.sections.filter((s) => s.status2027 !== 'unchanged').map((s) => s.number);
+  assert.deepEqual(revisedNums, [2, 3, 10]);
+  assert.equal(csSyllabus.sections.find((s) => s.number === 2)?.status2027, 'rewritten');
+  assert.equal(csSyllabus.sections.find((s) => s.number === 3)?.status2027, 'rewritten');
+  assert.equal(csSyllabus.sections.find((s) => s.number === 10)?.status2027, 'trimmed');
+  const totalTechMarks = csSyllabus.sections.reduce((acc, s) => acc + (s.weightageMarks ?? 0), 0);
+  assert.equal(totalTechMarks, 85);
+  for (const sec of csSyllabus.sections) {
+    assert.ok((sec.weightageMarks ?? 0) > 0 && Boolean(sec.weightageRange));
+    assert.ok(Array.isArray(sec.teachers) && sec.teachers.length >= 5, `Section ${sec.number} (${sec.title}) must have at least 5 teachers`);
+    for (const t of sec.teachers!) {
+      assert.ok(t.name.trim().length > 0 && t.channel.trim().length > 0 && t.focus.trim().length > 0);
+    }
+  }
 });

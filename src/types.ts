@@ -220,6 +220,47 @@ export interface CareerFilterPrefs {
   category: 'UR' | 'OBC' | 'SC/ST' | 'PwD';
 }
 
+export interface SyllabusMicroItem {
+  id: string;
+  text: string;
+  tag?: string;
+}
+
+export interface SyllabusUnit {
+  id: string;
+  name: string;
+  items: SyllabusMicroItem[];
+}
+
+export interface SubjectTeacher {
+  name: string;
+  channel: string;
+  focus: string;
+}
+
+export interface SyllabusSection {
+  id: string;
+  number: number;
+  title: string;
+  status2027: 'unchanged' | 'rewritten' | 'updated' | 'trimmed';
+  markNote: string;
+  weightageMarks?: number;
+  weightageRange?: string;
+  changeSummary?: string;
+  removedItems?: string[];
+  teachers?: SubjectTeacher[];
+  units: SyllabusUnit[];
+}
+
+export interface OfficialSyllabusData {
+  code: string;
+  exam: string;
+  organizingInstitute: string;
+  sourceUrl: string;
+  note: string;
+  sections: SyllabusSection[];
+}
+
 export interface PersistedState {
   version: number;
   primaryBranch: string;
@@ -230,8 +271,10 @@ export interface PersistedState {
   prepLevel: PrepLevel;
   showRetiredInPlan: boolean;
   completedTopicIds: Record<string, boolean>;
+  completedSyllabusIds: Record<string, boolean>;
   completedGaIds: Record<string, boolean>;
   topicNotes: Record<string, string>;
+  syllabusNotes: Record<string, string>;
   bookmarkedTopicIds: Record<string, boolean>;
   streakDays: number;
   lastStudyDate: string; // YYYY-MM-DD

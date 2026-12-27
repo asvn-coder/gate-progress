@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Download, Search, Share, ShieldCheck, Smartphone, WifiOff, X } from 'lucide-react';
+import { Check, Copy, Download, Search, Share, ShieldCheck, Smartphone, WifiOff, X } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 import type { CareerData, GACommonData, NavTab, PaperDataset } from '../types';
@@ -19,8 +19,9 @@ export function OfflineIndicator() {
 }
 
 export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
-  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
+  const { isInstallable, isInstalled, isIOS, isInIframe, swReady, install } = usePWAInstall();
   const [showGuide, setShowGuide] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   if (isInstalled) return null;
 
@@ -29,6 +30,16 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
       await install();
     } else {
       setShowGuide(true);
+    }
+  };
+
+  const handleCopyUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
     }
   };
 
@@ -77,10 +88,29 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
               </button>
             </div>
             <div className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+              {isInIframe && (
+                <div className="rounded-lg border border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/30 p-3 space-y-2 text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
+                  <p className="font-semibold">
+                    Browser iframe block: Open in a standalone tab to install
+                  </p>
+                  <p>
+                    Chrome / Android do not show the 1-click PWA install popup inside an embedded preview frame. Open this app directly in your browser tab, then click <strong>Install App</strong> (or Chrome ⋮ → <strong>Install app</strong>).
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleCopyUrl}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-amber-300 dark:border-amber-800 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-800 dark:text-slate-200 hover:bg-amber-100/60 dark:hover:bg-amber-950/50 cursor-pointer"
+                  >
+                    {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                    {copied ? 'Link copied' : 'Copy app link'}
+                  </button>
+                </div>
+              )}
+
               {isIOS ? (
                 <div className="space-y-2">
                   <p className="font-medium text-slate-900 dark:text-slate-100">iPhone / iPad (Safari)</p>
-                  <ol className="list-decimal list-inside space-y-1.5 text-xs leading-relaxed">
+                  <ol className="space-y-1.5 text-xs leading-relaxed">
                     <li className="flex items-center gap-1.5">
                       <span>1. Tap the</span>
                       <Share className="h-3.5 w-3.5 inline text-blue-600 dark:text-blue-400" aria-hidden="true" />
@@ -94,15 +124,28 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
               ) : (
                 <div className="space-y-2 text-xs leading-relaxed">
                   <p>
-                    <strong>Android / Desktop Chrome / Edge:</strong> Open the browser menu (three dots) and choose{' '}
-                    <strong>Install app</strong> or <strong>Add to Home screen</strong>, or click the install icon in the address bar.
+                    <strong>Android Chrome / Edge:</strong> Open the browser menu (⋮) and choose{' '}
+                    <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+                  </p>
+                  <p>
+                    <strong>Desktop Chrome / Edge:</strong> Click the install icon (⊕) on the right side of the address bar, or menu (⋮) → <strong>Install GATE 2027 Prep Hub</strong>.
                   </p>
                   <p>
                     <strong>iPhone / iPad (Safari):</strong> Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.
                   </p>
                 </div>
               )}
-              <p className="text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <span>Offline engine: {swReady ? 'Active & ready' : 'Activating…'}</span>
+                <button
+                  type="button"
+                  onClick={handleCopyUrl}
+                  className="text-[#0F4C81] dark:text-blue-400 hover:underline font-medium cursor-pointer"
+                >
+                  {copied ? 'Copied URL' : 'Copy URL'}
+                </button>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 All progress stays locally on your device. Use Export / Import JSON anytime to move data between phone and laptop.
               </p>
             </div>

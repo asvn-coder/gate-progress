@@ -1,0 +1,480 @@
+{
+  "code": "CS",
+  "exam": "GATE 2027",
+  "organizingInstitute": "IIT Madras",
+  "sourceUrl": "https://gate2027.iitm.ac.in",
+  "note": "All 10 official CS subject sections (85 marks combined with Engineering Mathematics). General Aptitude (15 marks) is tracked in the GA & YouTube Hub. Verify final wording on gate2027.iitm.ac.in.",
+  "sections": [
+    {
+      "id": "sec-1",
+      "number": 1,
+      "title": "Engineering Mathematics",
+      "status2027": "unchanged",
+      "markNote": "Official ~13% layout · 2021–26 avg ~14 marks (Engg + Discrete Maths)",
+      "weightageMarks": 14,
+      "weightageRange": "12–18 marks",
+      "teachers": [
+        { "name": "Deepak Poonia Sir", "channel": "GO Classes", "focus": "Discrete Maths, Logic & Proofs" },
+        { "name": "Sachin Mittal Sir", "channel": "GO Classes", "focus": "Engineering Maths & Linear Algebra" },
+        { "name": "Dr. Gajendra Purohit", "channel": "GP Sir YouTube", "focus": "Linear Algebra, Calculus & Probability" },
+        { "name": "Amit Khurana Sir", "channel": "GATE CSE Lectures", "focus": "Free Discrete Maths full playlist" },
+        { "name": "Gurupal Singh Chawla Sir", "channel": "Unacademy GATE", "focus": "Engineering Mathematics & PYQs" },
+        { "name": "Sanchit Jain Sir", "channel": "KnowledgeGate", "focus": "Discrete Maths revision & one-shots" }
+      ],
+      "units": [
+        {
+          "id": "sec-1-dm",
+          "name": "Discrete Mathematics",
+          "items": [
+            { "id": "syl-1-1", "text": "Propositional and first-order logic" },
+            { "id": "syl-1-2", "text": "Sets, relations, functions, partial orders, and lattices" },
+            { "id": "syl-1-3", "text": "Monoids and groups" },
+            { "id": "syl-1-4", "text": "Graphs: connectivity, matching, coloring" },
+            { "id": "syl-1-5", "text": "Combinatorics: counting, recurrence relations, generating functions" }
+          ]
+        },
+        {
+          "id": "sec-1-la",
+          "name": "Linear Algebra",
+          "items": [
+            { "id": "syl-1-6", "text": "Matrices, determinants, system of linear equations" },
+            { "id": "syl-1-7", "text": "Eigenvalues and eigenvectors" },
+            { "id": "syl-1-8", "text": "LU decomposition" }
+          ]
+        },
+        {
+          "id": "sec-1-calc",
+          "name": "Calculus",
+          "items": [
+            { "id": "syl-1-9", "text": "Limits, continuity, and differentiability" },
+            { "id": "syl-1-10", "text": "Maxima and minima" },
+            { "id": "syl-1-11", "text": "Mean value theorem" },
+            { "id": "syl-1-12", "text": "Integration" }
+          ]
+        },
+        {
+          "id": "sec-1-prob",
+          "name": "Probability and Statistics",
+          "items": [
+            { "id": "syl-1-13", "text": "Random variables" },
+            { "id": "syl-1-14", "text": "Uniform, normal, exponential, Poisson, and binomial distributions" },
+            { "id": "syl-1-15", "text": "Mean, median, mode, and standard deviation" },
+            { "id": "syl-1-16", "text": "Conditional probability and Bayes' theorem" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-2",
+      "number": 2,
+      "title": "Digital Logic",
+      "status2027": "rewritten",
+      "markNote": "Part of 72 Core Subject Marks · Rewritten wording in 2027",
+      "weightageMarks": 7,
+      "weightageRange": "3–8.5 marks",
+      "teachers": [
+        { "name": "Chandan Jha Sir", "channel": "GFG GATE / Ex-Unacademy", "focus": "Waveforms, K-maps & sequential design" },
+        { "name": "Deepak Poonia Sir", "channel": "GO Classes", "focus": "Digital Logic compact conceptual course" },
+        { "name": "Amit Khurana Sir", "channel": "GATE CSE Lectures", "focus": "Free complete Digital Logic playlist" },
+        { "name": "Varun Singla Sir", "channel": "Gate Smashers", "focus": "Quick basics, logic gates & circuits" },
+        { "name": "Sanchit Jain Sir", "channel": "KnowledgeGate", "focus": "One-shot revision & number systems" }
+      ],
+      "changeSummary": "2027 explicitly names algebraic technique, K-map, and tabular (Quine-McCluskey) minimization; emphasizes design of combinational and sequential circuits; specifies fixed and floating-point arithmetic.",
+      "units": [
+        {
+          "id": "sec-2-bool",
+          "name": "Boolean Algebra & Minimization",
+          "items": [
+            { "id": "syl-2-1", "text": "Boolean algebra and logic laws" },
+            { "id": "syl-2-2", "text": "Minimization: algebraic techniques", "tag": "2027 Explicit" },
+            { "id": "syl-2-3", "text": "Minimization: Karnaugh maps (K-maps)", "tag": "2027 Explicit" },
+            { "id": "syl-2-4", "text": "Minimization: tabular method (Quine-McCluskey)", "tag": "2027 Explicit" }
+          ]
+        },
+        {
+          "id": "sec-2-ckt",
+          "name": "Circuit Design",
+          "items": [
+            { "id": "syl-2-5", "text": "Design of combinational circuits (MUX, decoders, encoders, adders)", "tag": "2027 Emphasis" },
+            { "id": "syl-2-6", "text": "Design of sequential circuits (latches, flip-flops, counters, shift registers, FSM)", "tag": "2027 Emphasis" }
+          ]
+        },
+        {
+          "id": "sec-2-num",
+          "name": "Number Representation & Computer Arithmetic",
+          "items": [
+            { "id": "syl-2-7", "text": "Number representations (unsigned, sign-magnitude, 1's & 2's complement)" },
+            { "id": "syl-2-8", "text": "Fixed-point representation and arithmetic", "tag": "2027 Explicit" },
+            { "id": "syl-2-9", "text": "Floating-point representation (IEEE-754) and arithmetic", "tag": "2027 Explicit" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-3",
+      "number": 3,
+      "title": "Computer Organization and Architecture",
+      "status2027": "rewritten",
+      "markNote": "Part of 72 Core Subject Marks · Rewritten wording in 2027",
+      "weightageMarks": 7.5,
+      "weightageRange": "5.5–9 marks",
+      "teachers": [
+        { "name": "Vishvadeep Gothi Sir", "channel": "PW / Ex-Unacademy", "focus": "Pipelining, cache mapping & numericals" },
+        { "name": "Vijay Agarwal Sir", "channel": "GFG / Ex-Unacademy", "focus": "COA architecture & addressing modes" },
+        { "name": "Varun Singla Sir", "channel": "Gate Smashers", "focus": "Beginner-friendly COA overview" },
+        { "name": "Sanchit Jain Sir", "channel": "KnowledgeGate", "focus": "One-shot COA marathon & revision" },
+        { "name": "Ravindrababu Ravula Sir", "channel": "RBR Lectures", "focus": "Classic GATE COA concepts" }
+      ],
+      "changeSummary": "2027 emphasizes ALU design, hardwired & microprogrammed control unit, memory interfacing, hierarchy performance & cache mapping. Data-path, main memory, and secondary storage / magnetic disk entries are trimmed or no longer explicitly listed.",
+      "removedItems": [
+        "Separate explicit listing of data-path, main memory, and secondary storage / magnetic disk (verify exact PDF before skipping basic concepts)."
+      ],
+      "units": [
+        {
+          "id": "sec-3-isa",
+          "name": "Instructions & Processor Design",
+          "items": [
+            { "id": "syl-3-1", "text": "Machine instructions and instruction formats" },
+            { "id": "syl-3-2", "text": "Addressing modes" },
+            { "id": "syl-3-3", "text": "Design of Arithmetic and Logic Unit (ALU)", "tag": "2027 Emphasis" },
+            { "id": "syl-3-4", "text": "Control unit design: hardwired control", "tag": "2027 Explicit" },
+            { "id": "syl-3-5", "text": "Control unit design: microprogrammed control", "tag": "2027 Explicit" }
+          ]
+        },
+        {
+          "id": "sec-3-pipe",
+          "name": "Instruction Pipelining",
+          "items": [
+            { "id": "syl-3-6", "text": "Instruction pipelining stages, speedup, and CPI" },
+            { "id": "syl-3-7", "text": "Pipeline hazards (structural, data, control) and stalls" }
+          ]
+        },
+        {
+          "id": "sec-3-mem",
+          "name": "Memory Hierarchy & Interfacing",
+          "items": [
+            { "id": "syl-3-8", "text": "Memory interfacing and memory hierarchy performance (AMAT)", "tag": "2027 Emphasis" },
+            { "id": "syl-3-9", "text": "Cache memory mapping (direct, fully associative, set-associative) & tag bits", "tag": "2027 Explicit" }
+          ]
+        },
+        {
+          "id": "sec-3-io",
+          "name": "I/O Interface",
+          "items": [
+            { "id": "syl-3-10", "text": "Interrupt-driven I/O mode" },
+            { "id": "syl-3-11", "text": "Direct Memory Access (DMA) mode" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-4",
+      "number": 4,
+      "title": "Programming and Data Structures",
+      "status2027": "unchanged",
+      "markNote": "Part of 72 Core Subject Marks · Unchanged from 2026",
+      "weightageMarks": 10,
+      "weightageRange": "7.5–11.5 marks",
+      "teachers": [
+        { "name": "Abdul Bari Sir", "channel": "Abdul Bari YouTube", "focus": "C Programming & DS visual clarity" },
+        { "name": "B. V. Reddy Sir", "channel": "Unacademy GATE", "focus": "C pointers, recursion & DS basics" },
+        { "name": "Subbarao Lingamgunta Sir", "channel": "Exam Prep Tool (EPT)", "focus": "GATE-level C & Data Structures" },
+        { "name": "Amit Khurana Sir", "channel": "GATE CSE Lectures", "focus": "Free C & Data Structures playlist" },
+        { "name": "Varun Singla Sir", "channel": "Gate Smashers", "focus": "Quick trees, heaps & graphs basics" }
+      ],
+      "units": [
+        {
+          "id": "sec-4-c",
+          "name": "Programming in C",
+          "items": [
+            { "id": "syl-4-1", "text": "C constructs, operators, control flow, arrays, and strings" },
+            { "id": "syl-4-2", "text": "Functions, parameter passing, static variables, and scope" },
+            { "id": "syl-4-3", "text": "Pointers, pointer arithmetic, dynamic memory, and structs" },
+            { "id": "syl-4-4", "text": "Recursion, call tracing, and stack frame behavior" }
+          ]
+        },
+        {
+          "id": "sec-4-ds",
+          "name": "Data Structures",
+          "items": [
+            { "id": "syl-4-5", "text": "Arrays, stacks, queues, circular queues, and linked lists" },
+            { "id": "syl-4-6", "text": "Trees: binary trees, binary search trees (BST), and traversals" },
+            { "id": "syl-4-7", "text": "Binary heaps (min-heap, max-heap) and priority queues" },
+            { "id": "syl-4-8", "text": "Graphs: adjacency matrix/list representations and basic properties" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-5",
+      "number": 5,
+      "title": "Algorithms",
+      "status2027": "unchanged",
+      "markNote": "Part of 72 Core Subject Marks · Unchanged from 2026",
+      "weightageMarks": 8,
+      "weightageRange": "3–11.5 marks",
+      "teachers": [
+        { "name": "Abdul Bari Sir", "channel": "Abdul Bari YouTube", "focus": "Visual DAA, DP & greedy algorithms" },
+        { "name": "Khaleel Khan Sir", "channel": "Unacademy / GFG GATE", "focus": "Algorithms & PYQ maha-marathons" },
+        { "name": "Subbarao Lingamgunta Sir", "channel": "Exam Prep Tool (EPT)", "focus": "Asymptotics, recurrences & graphs" },
+        { "name": "Sachin Mittal Sir", "channel": "GO Classes", "focus": "Rigorous complexity & proof analysis" },
+        { "name": "Amit Khurana Sir", "channel": "GATE CSE Lectures", "focus": "Free end-to-end Algorithms playlist" }
+      ],
+      "units": [
+        {
+          "id": "sec-5-ana",
+          "name": "Core Operations & Analysis",
+          "items": [
+            { "id": "syl-5-1", "text": "Searching (linear, binary), sorting (quick, merge, insertion, heap, etc.), and hashing" },
+            { "id": "syl-5-2", "text": "Asymptotic worst-case time and space complexity (O, Ω, Θ)" },
+            { "id": "syl-5-3", "text": "Recurrence relations (Master theorem, substitution, recursion tree)" }
+          ]
+        },
+        {
+          "id": "sec-5-des",
+          "name": "Algorithm Design Techniques",
+          "items": [
+            { "id": "syl-5-4", "text": "Greedy algorithms" },
+            { "id": "syl-5-5", "text": "Dynamic programming" },
+            { "id": "syl-5-6", "text": "Divide-and-conquer" }
+          ]
+        },
+        {
+          "id": "sec-5-grp",
+          "name": "Graph Algorithms",
+          "items": [
+            { "id": "syl-5-7", "text": "Graph traversals: BFS and DFS (and topological sorting)" },
+            { "id": "syl-5-8", "text": "Minimum Spanning Trees: Kruskal's and Prim's algorithms" },
+            { "id": "syl-5-9", "text": "Shortest paths: Dijkstra's, Bellman-Ford, and Floyd-Warshall" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-6",
+      "number": 6,
+      "title": "Theory of Computation",
+      "status2027": "unchanged",
+      "markNote": "Part of 72 Core Subject Marks · Unchanged from 2026",
+      "weightageMarks": 7.5,
+      "weightageRange": "6–8.5 marks",
+      "teachers": [
+        { "name": "Deepak Poonia Sir", "channel": "GO Classes", "focus": "Automata, proofs & undecidability" },
+        { "name": "Mallesham Devarakonda Sir", "channel": "Deva Sir (GFG)", "focus": "Intuitive TOC & GATE problem-solving" },
+        { "name": "Amit Khurana Sir", "channel": "GATE CSE Lectures", "focus": "Complete free TOC playlist" },
+        { "name": "Ankit Doyla Sir", "channel": "Unacademy GATE", "focus": "DFA, PDA & one-shot TOC courses" },
+        { "name": "Sanchit Jain Sir", "channel": "KnowledgeGate", "focus": "One-shot TOC & Chomsky hierarchy" }
+      ],
+      "units": [
+        {
+          "id": "sec-6-reg",
+          "name": "Regular Languages & Finite Automata",
+          "items": [
+            { "id": "syl-6-1", "text": "Regular expressions and finite automata (DFA, NFA, ε-NFA)" },
+            { "id": "syl-6-2", "text": "DFA minimization and state equivalence" },
+            { "id": "syl-6-3", "text": "Regular languages, closure properties, and pumping lemma" }
+          ]
+        },
+        {
+          "id": "sec-6-cfg",
+          "name": "Context-Free Languages & PDA",
+          "items": [
+            { "id": "syl-6-4", "text": "Context-free grammars (CFG), derivations, and ambiguity" },
+            { "id": "syl-6-5", "text": "Push-down automata (PDA), CFL, and DCFL" },
+            { "id": "syl-6-6", "text": "Closure properties and Chomsky hierarchy" }
+          ]
+        },
+        {
+          "id": "sec-6-tm",
+          "name": "Turing Machines & Decidability",
+          "items": [
+            { "id": "syl-6-7", "text": "Turing machines and recursively enumerable / recursive languages" },
+            { "id": "syl-6-8", "text": "Decidability, undecidability, Rice's theorem, and reductions" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-7",
+      "number": 7,
+      "title": "Compiler Design",
+      "status2027": "unchanged",
+      "markNote": "Part of 72 Core Subject Marks · Unchanged from 2026",
+      "weightageMarks": 6.5,
+      "weightageRange": "4–8 marks",
+      "teachers": [
+        { "name": "Mallesham Devarakonda Sir", "channel": "Deva Sir (GFG)", "focus": "Parsing, SDT & Compiler marathons" },
+        { "name": "Prof. Sanjeev Kumar Aggarwal", "channel": "NPTEL (IIT Kanpur)", "focus": "Deep lexical & syntax analysis" },
+        { "name": "Amit Khurana Sir", "channel": "GATE CSE Lectures", "focus": "Nirbhau Compiler revision series" },
+        { "name": "Sanchit Jain Sir", "channel": "KnowledgeGate", "focus": "LL/LR parsers & one-shot CD" },
+        { "name": "Varun Singla Sir", "channel": "Gate Smashers", "focus": "Quick compiler phases overview" }
+      ],
+      "units": [
+        {
+          "id": "sec-7-front",
+          "name": "Front-End Phases",
+          "items": [
+            { "id": "syl-7-1", "text": "Lexical analysis, tokenization, and symbol table" },
+            { "id": "syl-7-2", "text": "Parsing: top-down (LL(1)) and bottom-up (LR(0), SLR, LALR, CLR)" },
+            { "id": "syl-7-3", "text": "Syntax-directed translation (SDT, SDD, S-attributed & L-attributed)" }
+          ]
+        },
+        {
+          "id": "sec-7-back",
+          "name": "Runtime, IR & Optimization",
+          "items": [
+            { "id": "syl-7-4", "text": "Runtime environments: activation records and storage allocation" },
+            { "id": "syl-7-5", "text": "Intermediate code generation: three-address code, SSA, basic blocks" },
+            { "id": "syl-7-6", "text": "Local optimization (CSE, dead code elimination, copy propagation)" },
+            { "id": "syl-7-7", "text": "Data flow analyses: constant propagation, live variable, available expressions" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-8",
+      "number": 8,
+      "title": "Operating System",
+      "status2027": "unchanged",
+      "markNote": "Part of 72 Core Subject Marks · Unchanged from 2026",
+      "weightageMarks": 8.5,
+      "weightageRange": "6.5–10 marks",
+      "teachers": [
+        { "name": "Vishvadeep Gothi Sir", "channel": "PW / Ex-Unacademy", "focus": "Process sync, paging & OS numericals" },
+        { "name": "Khaleel Khan Sir", "channel": "Unacademy / GFG GATE", "focus": "OS problem-solving & PYQ marathons" },
+        { "name": "Varun Singla Sir", "channel": "Gate Smashers", "focus": "Simple analogies & OS fundamentals" },
+        { "name": "Sanchit Jain Sir", "channel": "KnowledgeGate", "focus": "Complete one-shot OS revision" },
+        { "name": "Ravindrababu Ravula Sir", "channel": "RBR Lectures", "focus": "Classic GATE OS playlist" }
+      ],
+      "units": [
+        {
+          "id": "sec-8-proc",
+          "name": "Processes, Threads & Concurrency",
+          "items": [
+            { "id": "syl-8-1", "text": "System calls, processes, threads, fork(), and context switch" },
+            { "id": "syl-8-2", "text": "Inter-process communication (IPC)" },
+            { "id": "syl-8-3", "text": "Concurrency & synchronization: critical section, mutex, semaphores, monitors" }
+          ]
+        },
+        {
+          "id": "sec-8-sched",
+          "name": "Scheduling & Deadlocks",
+          "items": [
+            { "id": "syl-8-4", "text": "CPU scheduling (FCFS, SJF, SRTF, RR, priority) and I/O scheduling" },
+            { "id": "syl-8-5", "text": "Deadlocks: RAG, prevention, avoidance (Banker's), detection, recovery" }
+          ]
+        },
+        {
+          "id": "sec-8-mem",
+          "name": "Memory Management & File Systems",
+          "items": [
+            { "id": "syl-8-6", "text": "Contiguous main memory allocation (first/best/worst fit), segmentation" },
+            { "id": "syl-8-7", "text": "Paging, multi-level paging, TLB, EMAT, and virtual memory" },
+            { "id": "syl-8-8", "text": "Page faults, thrashing, and replacement algorithms (LRU, FIFO, OPT)" },
+            { "id": "syl-8-9", "text": "File systems (directory, allocation, inode) and disk management/scheduling" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-9",
+      "number": 9,
+      "title": "Databases",
+      "status2027": "unchanged",
+      "markNote": "Part of 72 Core Subject Marks · Unchanged from 2026",
+      "weightageMarks": 7.5,
+      "weightageRange": "5–8.5 marks",
+      "teachers": [
+        { "name": "Vijay Agarwal Sir", "channel": "GFG / Ex-Unacademy", "focus": "Normalization, SQL & relational algebra" },
+        { "name": "Satish Yadav Sir", "channel": "PW Gate Wallah", "focus": "ER model, transactions & DBMS PYQs" },
+        { "name": "Vishvadeep Gothi Sir", "channel": "PW / Ex-Unacademy", "focus": "Serializability & concurrency control" },
+        { "name": "Varun Singla Sir", "channel": "Gate Smashers", "focus": "Quick SQL, B/B+ trees & basics" },
+        { "name": "Sanchit Jain Sir", "channel": "KnowledgeGate", "focus": "Foundational DBMS & one-shots" }
+      ],
+      "units": [
+        {
+          "id": "sec-9-model",
+          "name": "Modeling & Query Languages",
+          "items": [
+            { "id": "syl-9-1", "text": "ER model: entity types, relationship types, cardinality, and constraints" },
+            { "id": "syl-9-2", "text": "Relational algebra and tuple relational calculus" },
+            { "id": "syl-9-3", "text": "SQL queries: joins, GROUP BY, HAVING, aggregation, and nested subqueries" }
+          ]
+        },
+        {
+          "id": "sec-9-norm",
+          "name": "Normalization & Storage",
+          "items": [
+            { "id": "syl-9-4", "text": "Integrity constraints, keys, and functional dependencies" },
+            { "id": "syl-9-5", "text": "Normal forms: 1NF, 2NF, 3NF, BCNF, and decomposition properties" },
+            { "id": "syl-9-6", "text": "File organization, indexing (dense/sparse), B-trees, and B+ trees" }
+          ]
+        },
+        {
+          "id": "sec-9-txn",
+          "name": "Transactions & Concurrency Control",
+          "items": [
+            { "id": "syl-9-7", "text": "ACID properties and transaction states" },
+            { "id": "syl-9-8", "text": "Conflict & view serializability, recoverability" },
+            { "id": "syl-9-9", "text": "Concurrency control protocols (2PL, strict 2PL, timestamp ordering)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-10",
+      "number": 10,
+      "title": "Computer Networks",
+      "status2027": "trimmed",
+      "markNote": "Part of 72 Core Subject Marks · Streamlined & trimmed in 2027",
+      "weightageMarks": 8.5,
+      "weightageRange": "7–10 marks",
+      "teachers": [
+        { "name": "Ankit Doyla Sir", "channel": "Unacademy GATE", "focus": "OSI/TCP-IP, routing & 40-yr PYQs" },
+        { "name": "Sanchit Jain Sir", "channel": "KnowledgeGate", "focus": "Subnetting, CIDR & CN foundations" },
+        { "name": "Amit Khurana Sir", "channel": "GATE CSE Lectures", "focus": "Full free Computer Networks playlist" },
+        { "name": "Varun Singla Sir", "channel": "Gate Smashers", "focus": "Visual basics of layers & protocols" },
+        { "name": "Neso Academy", "channel": "Neso Academy YouTube", "focus": "Clean structured networking videos" }
+      ],
+      "changeSummary": "2027 adds switching performance metrics and clarifies 'socket API'. Application Layer is explicitly trimmed to DNS and HTTP only.",
+      "removedItems": [
+        "Explicitly removed/trimmed from 2027 list: framing, Ethernet bridging, separate shortest-path/flooding entries, ARP, DHCP, ICMP, UDP, SMTP, FTP, and Email."
+      ],
+      "units": [
+        {
+          "id": "sec-10-layer",
+          "name": "Layering & Switching",
+          "items": [
+            { "id": "syl-10-1", "text": "Concept of layering (OSI and TCP/IP protocol stacks)" },
+            { "id": "syl-10-2", "text": "Basics of switching (circuit, packet, virtual circuit) & performance metrics", "tag": "2027 Added" }
+          ]
+        },
+        {
+          "id": "sec-10-dll",
+          "name": "Data Link Layer",
+          "items": [
+            { "id": "syl-10-3", "text": "Error detection mechanisms (CRC, checksum, parity)" },
+            { "id": "syl-10-4", "text": "Medium Access Control (MAC) protocols and Ethernet" }
+          ]
+        },
+        {
+          "id": "sec-10-net",
+          "name": "Network Layer & Routing",
+          "items": [
+            { "id": "syl-10-5", "text": "Distance vector routing (RIP) and link state routing (OSPF)" },
+            { "id": "syl-10-6", "text": "IPv4 addressing, fragmentation, CIDR notation, and NAT", "tag": "2027 Explicit" }
+          ]
+        },
+        {
+          "id": "sec-10-trans",
+          "name": "Transport & Application Layer",
+          "items": [
+            { "id": "syl-10-7", "text": "TCP flow control and congestion control (AIMD, slow start)", "tag": "2027 Focus" },
+            { "id": "syl-10-8", "text": "Socket API", "tag": "2027 Clarified" },
+            { "id": "syl-10-9", "text": "Application layer protocols: DNS and HTTP only", "tag": "2027 Trimmed" }
+          ]
+        }
+      ]
+    }
+  ]
+}

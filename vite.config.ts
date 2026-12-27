@@ -30,6 +30,9 @@ export default defineConfig(() => {
           theme_color: '#0F4C81',
           background_color: '#F8FAFC',
           display: 'standalone',
+          display_override: ['window-controls-overlay', 'standalone'],
+          orientation: 'any',
+          categories: ['education', 'productivity'],
           start_url: './',
           scope: './',
           icons: [
@@ -54,6 +57,9 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          skipWaiting: true,
+          clientsClaim: true,
+          cleanupOutdatedCaches: true,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,json}'],
           runtimeCaching: [
             {

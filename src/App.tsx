@@ -20,6 +20,7 @@ import type {
   GACommonData,
   GateMeta,
   NavTab,
+  OfficialSyllabusData,
   PaperDataset,
   PersistedState,
 } from './types';
@@ -62,6 +63,7 @@ export default function App() {
   const [meta, setMeta] = useState<GateMeta | null>(null);
   const [gaData, setGaData] = useState<GACommonData | null>(null);
   const [csDataset, setCsDataset] = useState<PaperDataset | null>(null);
+  const [csSyllabus, setCsSyllabus] = useState<OfficialSyllabusData | null>(null);
   const [careerData, setCareerData] = useState<CareerData | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -115,25 +117,28 @@ export default function App() {
     let active = true;
     async function loadAll() {
       try {
-        const [metaRes, gaRes, csRes, careerRes] = await Promise.all([
+        const [metaRes, gaRes, csRes, syllabusRes, careerRes] = await Promise.all([
           fetch('./data/gate2027_meta.json'),
           fetch('./data/ga_common.json'),
           fetch('./data/papers/cs.json'),
+          fetch('./data/cs_syllabus_2027.json'),
           fetch('./data/career_exams.json'),
         ]);
-        if (!metaRes.ok || !gaRes.ok || !csRes.ok || !careerRes.ok) {
+        if (!metaRes.ok || !gaRes.ok || !csRes.ok || !syllabusRes.ok || !careerRes.ok) {
           throw new Error('Failed to load one or more GATE 2027 data files.');
         }
-        const [m, g, c, cr] = await Promise.all([
+        const [m, g, c, s, cr] = await Promise.all([
           metaRes.json() as Promise<GateMeta>,
           gaRes.json() as Promise<GACommonData>,
           csRes.json() as Promise<PaperDataset>,
+          syllabusRes.json() as Promise<OfficialSyllabusData>,
           careerRes.json() as Promise<CareerData>,
         ]);
         if (!active) return;
         setMeta(m);
         setGaData(g);
         setCsDataset(c);
+        setCsSyllabus(s);
         setCareerData(cr);
       } catch (err) {
         if (!active) return;
@@ -232,6 +237,21 @@ export default function App() {
       return {
         ...prev,
         completedGaIds: { ...prev.completedGaIds, [id]: nextVal },
+        streakDays: streak.streakDays,
+        lastStudyDate: streak.lastStudyDate,
+      };
+    });
+  };
+
+  const handleToggleSyllabusItem = (id: string) => {
+    setState((prev) => {
+      const nextVal = !prev.completedSyllabusIds[id];
+      const streak = nextVal
+        ? updateStreakOnCompletion(prev.streakDays, prev.lastStudyDate, getTodayISO())
+        : { streakDays: prev.streakDays, lastStudyDate: prev.lastStudyDate };
+      return {
+        ...prev,
+        completedSyllabusIds: { ...prev.completedSyllabusIds, [id]: nextVal },
         streakDays: streak.streakDays,
         lastStudyDate: streak.lastStudyDate,
       };
@@ -560,12 +580,18 @@ export default function App() {
           {activeTab === 'blueprint' && (
             <BlueprintView
               key={searchSeed?.tab === 'blueprint' ? `bp-${searchSeed.nonce}` : `bp-${activeDataset.code}`}
+              meta={meta}
+              primaryPaper={primaryPaper}
               dataset={activeDataset}
+              syllabusData={primaryPaper.code === 'CS' ? csSyllabus : null}
               completedTopicIds={state.completedTopicIds}
+              completedSyllabusIds={state.completedSyllabusIds}
               bookmarkedTopicIds={state.bookmarkedTopicIds}
               topicNotes={state.topicNotes}
+              syllabusNotes={state.syllabusNotes}
               initialQuery={searchSeed?.tab === 'blueprint' ? searchSeed.query : ''}
               onToggleComplete={handleToggleTopic}
+              onToggleSyllabusItem={handleToggleSyllabusItem}
               onToggleBookmark={(id) =>
                 setState((prev) => ({
                   ...prev,
@@ -579,6 +605,12 @@ export default function App() {
                 setState((prev) => ({
                   ...prev,
                   topicNotes: { ...prev.topicNotes, [id]: note },
+                }))
+              }
+              onSaveSyllabusNote={(id, note) =>
+                setState((prev) => ({
+                  ...prev,
+                  syllabusNotes: { ...prev.syllabusNotes, [id]: note },
                 }))
               }
               onOpenVerification={() => setShowVerification(true)}

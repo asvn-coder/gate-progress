@@ -8,18 +8,27 @@ import {
   StickyNote,
   Upload,
 } from 'lucide-react';
-import type { BlueprintFilterChip, PaperDataset } from '../types';
+import type { BlueprintFilterChip, GateMeta, OfficialSyllabusData, PaperDataset, PaperMeta } from '../types';
 import { LevelBadge, TopicStatusTags } from './StatusBadges';
+import { OfficialSyllabusPanel } from './OfficialSyllabusPanel';
 
 interface BlueprintViewProps {
+  meta: GateMeta;
+  primaryPaper: PaperMeta;
   dataset: PaperDataset;
+  syllabusData: OfficialSyllabusData | null;
   completedTopicIds: Record<string, boolean>;
+  completedSyllabusIds: Record<string, boolean>;
   bookmarkedTopicIds: Record<string, boolean>;
   topicNotes: Record<string, string>;
+  syllabusNotes: Record<string, string>;
   initialQuery?: string;
+  initialSubTab?: 'syllabus' | 'blueprint';
   onToggleComplete: (id: string) => void;
+  onToggleSyllabusItem: (id: string) => void;
   onToggleBookmark: (id: string) => void;
   onSaveNote: (id: string, note: string) => void;
+  onSaveSyllabusNote: (id: string, note: string) => void;
   onOpenVerification: () => void;
   onUploadBranchJson: (paperCode: string, jsonText: string) => { ok: boolean; message: string };
 }
@@ -36,17 +45,26 @@ const FILTER_CHIPS: { key: BlueprintFilterChip; label: string }[] = [
 ];
 
 export function BlueprintView({
+  meta,
+  primaryPaper,
   dataset,
+  syllabusData,
   completedTopicIds,
+  completedSyllabusIds,
   bookmarkedTopicIds,
   topicNotes,
+  syllabusNotes,
   initialQuery = '',
+  initialSubTab = 'syllabus',
   onToggleComplete,
+  onToggleSyllabusItem,
   onToggleBookmark,
   onSaveNote,
+  onSaveSyllabusNote,
   onOpenVerification,
   onUploadBranchJson,
 }: BlueprintViewProps) {
+  const [subTab, setSubTab] = useState<'syllabus' | 'blueprint'>(initialQuery ? 'blueprint' : initialSubTab);
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [subjectFilter, setSubjectFilter] = useState('All Subjects');
   const [activeChip, setActiveChip] = useState<BlueprintFilterChip>('all');
@@ -88,19 +106,53 @@ export function BlueprintView({
 
   return (
     <div className="space-y-5">
-      {/* Header & Verification Trigger */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      {/* Header & Sub-Tab Switcher */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-            {dataset.code} Repeated Topics &amp; Blueprint
+            {subTab === 'syllabus'
+              ? `${dataset.code} Official GATE 2027 Syllabus`
+              : `${dataset.code} Repeated Topics & Blueprint`}
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
-            Showing {filteredTopics.length} of {dataset.topics.length} subtopics
-            {dataset.isVerified ? ' · Verified 20-set denominator (2010–2026)' : ' · Honest template (no fabricated PYQ stats)'}
+            {subTab === 'syllabus'
+              ? primaryPaper.code === 'CS'
+                ? 'Section-by-section detailed syllabus with 2027 rewrite & trim markers'
+                : `${primaryPaper.category} · ${primaryPaper.markSplit.label}`
+              : `Showing ${filteredTopics.length} of ${dataset.topics.length} subtopics${
+                  dataset.isVerified
+                    ? ' · Verified 20-set denominator (2010–2026)'
+                    : ' · Honest template (no fabricated PYQ stats)'
+                }`}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0 no-print">
+          <div className="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800 p-1">
+            <button
+              type="button"
+              onClick={() => setSubTab('syllabus')}
+              className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                subTab === 'syllabus'
+                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+              }`}
+            >
+              Official Syllabus
+            </button>
+            <button
+              type="button"
+              onClick={() => setSubTab('blueprint')}
+              className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                subTab === 'blueprint'
+                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+              }`}
+            >
+              PYQ Blueprint ({dataset.topics.length})
+            </button>
+          </div>
+
           <input
             ref={fileRef}
             type="file"
@@ -108,7 +160,7 @@ export function BlueprintView({
             onChange={handleFileChange}
             className="hidden"
           />
-          {!dataset.isVerified && (
+          {!dataset.isVerified && subTab === 'blueprint' && (
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
@@ -118,16 +170,31 @@ export function BlueprintView({
               Upload Branch PYQ JSON
             </button>
           )}
-          <button
-            type="button"
-            onClick={onOpenVerification}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            Source Verification
-          </button>
+          {subTab === 'blueprint' && (
+            <button
+              type="button"
+              onClick={onOpenVerification}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              Source Audit
+            </button>
+          )}
         </div>
       </div>
+
+      {subTab === 'syllabus' ? (
+        <OfficialSyllabusPanel
+          meta={meta}
+          primaryPaper={primaryPaper}
+          syllabusData={syllabusData}
+          completedSyllabusIds={completedSyllabusIds}
+          syllabusNotes={syllabusNotes}
+          onToggleSyllabusItem={onToggleSyllabusItem}
+          onSaveSyllabusNote={onSaveSyllabusNote}
+        />
+      ) : (
+        <>
 
       {uploadStatus && (
         <div
@@ -361,6 +428,8 @@ export function BlueprintView({
           </ul>
         )}
       </div>
+        </>
+      )}
     </div>
   );
 }
