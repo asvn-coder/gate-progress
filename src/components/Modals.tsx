@@ -53,10 +53,10 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
             ? 'px-3 py-1.5 text-xs bg-[#0F4C81] text-white hover:bg-[#0B3A63] dark:bg-blue-600 dark:hover:bg-blue-500'
             : 'w-full px-3.5 py-2.5 text-xs bg-[#0F4C81] text-white hover:bg-[#0B3A63] dark:bg-blue-600 dark:hover:bg-blue-500'
         }`}
-        aria-label="Install GATE 2027 Prep Hub app"
+        aria-label="Install GATE CS app"
       >
         <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span>{compact ? 'Install' : isIOS ? 'Install on iOS' : 'Install App'}</span>
+        <span>{compact ? 'Install' : isIOS ? 'Install on iOS' : 'Install GATE CS'}</span>
       </button>
 
       {showGuide && (
@@ -75,7 +75,7 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
               <div className="flex items-center gap-2.5">
                 <Smartphone className="h-5 w-5 text-[#0F4C81] dark:text-blue-400" aria-hidden="true" />
                 <h2 id="install-guide-title" className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                  Install GATE 2027 Prep Hub
+                  Install GATE CS
                 </h2>
               </div>
               <button
@@ -128,7 +128,7 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
                     <strong>Install app</strong> or <strong>Add to Home screen</strong>.
                   </p>
                   <p>
-                    <strong>Desktop Chrome / Edge:</strong> Click the install icon (⊕) on the right side of the address bar, or menu (⋮) → <strong>Install GATE 2027 Prep Hub</strong>.
+                    <strong>Desktop Chrome / Edge:</strong> Click the install icon (⊕) on the right side of the address bar, or menu (⋮) → <strong>Install GATE CS</strong>.
                   </p>
                   <p>
                     <strong>iPhone / iPad (Safari):</strong> Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.
@@ -198,14 +198,14 @@ export function MobileInstallBanner() {
           <Smartphone className="h-4 w-4 text-[#0F4C81] dark:text-blue-400 shrink-0" aria-hidden="true" />
           <div className="min-w-0">
             <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
-              Download GATE 27 App
+              Install GATE CS App
             </p>
             <p className="text-[11px] text-slate-600 dark:text-slate-400 truncate">
               {isInstallable
-                ? '1-tap install · works offline'
+                ? '1-tap home screen icon · offline'
                 : isIOS
-                  ? 'Add to iPhone Home Screen'
-                  : 'Install on phone · offline ready'}
+                  ? 'Add GATE CS to Home Screen'
+                  : 'Home screen icon · offline ready'}
             </p>
           </div>
         </div>
