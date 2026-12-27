@@ -364,7 +364,7 @@ export default function App() {
           className="h-9 w-9 rounded-lg shrink-0 border border-slate-200 dark:border-slate-700"
         />
         <div className="min-w-0">
-          <span className="font-display text-base font-extrabold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap block leading-tight">
+          <span className="font-display text-base font-extrabold tracking-normal text-slate-900 dark:text-slate-100 whitespace-nowrap block leading-tight">
             GATE CS
           </span>
           <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
@@ -580,6 +580,8 @@ export default function App() {
               primaryPaper={primaryPaper}
               secondaryPaper={secondaryPaper}
               dataset={activeDataset}
+              syllabusData={primaryPaper.code === 'CS' ? csSyllabus : null}
+              completedSyllabusIds={state.completedSyllabusIds}
               stats={stats}
               targetDateIso={state.selectedShiftDate}
               streakDays={state.streakDays}

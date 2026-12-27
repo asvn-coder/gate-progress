@@ -1,4 +1,20 @@
-import type { GACommonData, PaperDataset, TopicItem } from '../types';
+import type { GACommonData, OfficialSyllabusData, PaperDataset, TopicItem } from '../types';
+
+export interface SyllabusSectionProgress {
+  number: number;
+  title: string;
+  weightageMarks: number;
+  total: number;
+  done: number;
+  pct: number;
+}
+
+export interface SyllabusProgressStats {
+  total: number;
+  done: number;
+  pct: number;
+  sections: SyllabusSectionProgress[];
+}
 
 export interface ProgressStats {
   activeTotal: number;
@@ -101,5 +117,35 @@ export function computeProgressStats(
     highChanceCoveredPct,
     bySubject,
     levelCounts,
+  };
+}
+
+export function computeSyllabusProgress(
+  syllabusData: OfficialSyllabusData | null,
+  completedSyllabusIds: Record<string, boolean>
+): SyllabusProgressStats | null {
+  if (!syllabusData) return null;
+  let total = 0;
+  let done = 0;
+  const sections: SyllabusSectionProgress[] = syllabusData.sections.map((sec) => {
+    const items = sec.units.flatMap((u) => u.items);
+    const secTotal = items.length;
+    const secDone = items.filter((i) => completedSyllabusIds[i.id]).length;
+    total += secTotal;
+    done += secDone;
+    return {
+      number: sec.number,
+      title: sec.title,
+      weightageMarks: sec.weightageMarks ?? 0,
+      total: secTotal,
+      done: secDone,
+      pct: secTotal > 0 ? Math.round((secDone / secTotal) * 100) : 0,
+    };
+  });
+  return {
+    total,
+    done,
+    pct: total > 0 ? Math.round((done / total) * 100) : 0,
+    sections,
   };
 }

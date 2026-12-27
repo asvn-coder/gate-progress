@@ -4,11 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { GACommonData, GateMeta, OfficialSyllabusData, PaperDataset } from '../types';
 import { classifyTimeBucket, computeDaysLeft, generateAdaptiveSchedule, selectTopicsForSchedule } from './scheduler';
-import { computeProgressStats } from './progress';
+import { computeProgressStats, computeSyllabusProgress } from './progress';
 import { buildTemplatePaperDataset, computeTwoPaperDeduplication } from './branchDefaults';
 import { parseImportedProgressJson, updateStreakOnCompletion } from './storage';
 import { buildYouTubeQueryText, buildYouTubeSearchUrl } from './youtube';
-import { detectInstallEnvironment, findApkAssetUrl } from './pwa';
+import { detectInstallEnvironment, findApkAssetUrl, isInstalledAppContext } from './pwa';
 
 const meta: GateMeta = JSON.parse(fs.readFileSync(path.resolve('public/data/gate2027_meta.json'), 'utf8'));
 const csData: PaperDataset = JSON.parse(fs.readFileSync(path.resolve('public/data/papers/cs.json'), 'utf8'));
@@ -188,4 +188,55 @@ test('findApkAssetUrl extracts signed APK release link from GitHub API payloads'
     ]),
     'https://github.com/asvn-coder/gate-progress/releases/download/gate-cs-apk/GATE-CS.apk'
   );
+});
+
+test('isInstalledAppContext hides install controls inside installed APK or PWA only', () => {
+  assert.equal(
+    isInstalledAppContext({
+      isStandalone: false,
+      userAgent: 'Mozilla/5.0 (Linux; Android 14) Chrome/126.0 Mobile Safari/537.36',
+      referrer: '',
+      search: '',
+    }),
+    false
+  );
+  assert.equal(
+    isInstalledAppContext({
+      isStandalone: true,
+      userAgent: 'Mozilla/5.0 Chrome/126.0',
+      referrer: '',
+      search: '',
+    }),
+    true
+  );
+  assert.equal(
+    isInstalledAppContext({
+      isStandalone: false,
+      userAgent: 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 GateCSApp/1.0',
+      referrer: '',
+      search: '',
+    }),
+    true
+  );
+  assert.equal(
+    isInstalledAppContext({
+      isStandalone: false,
+      userAgent: 'Mozilla/5.0 Chrome/126.0',
+      referrer: '',
+      search: '?source=android-app',
+    }),
+    true
+  );
+});
+
+test('computeSyllabusProgress aggregates section and overall CS syllabus completion accurately', () => {
+  const firstTwoIds = csSyllabus.sections[0].units[0].items.slice(0, 2).map((i) => i.id);
+  const completed: Record<string, boolean> = {};
+  for (const id of firstTwoIds) completed[id] = true;
+  const sp = computeSyllabusProgress(csSyllabus, completed);
+  assert.ok(sp !== null);
+  assert.equal(sp.done, 2);
+  assert.equal(sp.sections.length, 10);
+  assert.equal(sp.sections[0].done, 2);
+  assert.ok(sp.pct >= 1);
 });

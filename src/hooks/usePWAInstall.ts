@@ -4,6 +4,7 @@ import {
   GITHUB_RELEASES_API,
   detectInstallEnvironment,
   findApkAssetUrl,
+  isInstalledAppContext,
 } from '../utils/pwa';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -17,8 +18,35 @@ declare global {
   }
 }
 
+const NATIVE_APP_SESSION_KEY = 'gatecs_native_app_v1';
+
 let cachedApkUrl: string | null | undefined;
 let apkFetchPromise: Promise<string | null> | null = null;
+
+function detectInitialInstalled(): boolean {
+  if (typeof window === 'undefined') return false;
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.matchMedia('(display-mode: fullscreen)').matches ||
+    (window.navigator as unknown as { standalone?: boolean }).standalone === true;
+  let storedNativeFlag = false;
+  try {
+    storedNativeFlag = sessionStorage.getItem(NATIVE_APP_SESSION_KEY) === '1';
+  } catch {}
+  const installed = isInstalledAppContext({
+    isStandalone,
+    userAgent: window.navigator.userAgent || '',
+    referrer: document.referrer || '',
+    search: window.location.search || '',
+    storedNativeFlag,
+  });
+  if (installed) {
+    try {
+      sessionStorage.setItem(NATIVE_APP_SESSION_KEY, '1');
+    } catch {}
+  }
+  return installed;
+}
 
 async function fetchLiveApkUrl(): Promise<string | null> {
   if (cachedApkUrl !== undefined) return cachedApkUrl;
@@ -50,7 +78,7 @@ export function usePWAInstall() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(() =>
     typeof window !== 'undefined' ? window.__pwaInstallPrompt ?? null : null
   );
-  const [isInstalled, setIsInstalled] = useState(false);
+  const [isInstalled, setIsInstalled] = useState<boolean>(() => detectInitialInstalled());
   const [isIOS, setIsIOS] = useState(false);
   const [isAndroid, setIsAndroid] = useState(false);
   const [isInAppBrowser, setIsInAppBrowser] = useState(false);
@@ -63,15 +91,19 @@ export function usePWAInstall() {
   useEffect(() => {
     let active = true;
 
-    const checkStandalone = () =>
-      window.matchMedia('(display-mode: standalone)').matches ||
-      (window.navigator as unknown as { standalone?: boolean }).standalone === true;
-
-    setIsInstalled(checkStandalone());
+    const currentlyInstalled = detectInitialInstalled();
+    if (currentlyInstalled) {
+      setIsInstalled(true);
+    }
 
     const mq = window.matchMedia('(display-mode: standalone)');
     const onModeChange = (e: MediaQueryListEvent) => {
-      if (e.matches) setIsInstalled(true);
+      if (e.matches) {
+        try {
+          sessionStorage.setItem(NATIVE_APP_SESSION_KEY, '1');
+        } catch {}
+        setIsInstalled(true);
+      }
     };
     mq.addEventListener?.('change', onModeChange);
 
@@ -97,7 +129,8 @@ export function usePWAInstall() {
         });
     }
 
-    if (!env.isIOS) {
+    // Never probe APK release when already running inside the installed app.
+    if (!env.isIOS && !currentlyInstalled) {
       fetchLiveApkUrl().then((url) => {
         if (active && url) setApkDownloadUrl(url);
       });
@@ -119,6 +152,9 @@ export function usePWAInstall() {
 
     const handleAppInstalled = () => {
       window.__pwaInstallPrompt = null;
+      try {
+        sessionStorage.setItem(NATIVE_APP_SESSION_KEY, '1');
+      } catch {}
       setIsInstalled(true);
       setDeferredPrompt(null);
       window.dispatchEvent(new Event('pwa-prompt-ready'));
@@ -147,6 +183,9 @@ export function usePWAInstall() {
       setDeferredPrompt(null);
       window.dispatchEvent(new Event('pwa-prompt-ready'));
       if (outcome === 'accepted') {
+        try {
+          sessionStorage.setItem(NATIVE_APP_SESSION_KEY, '1');
+        } catch {}
         setIsInstalled(true);
         return 'accepted';
       }

@@ -55,8 +55,8 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android"
               package="com.gatecs.app"
-              android:versionCode="1"
-              android:versionName="1.0.0">
+              android:versionCode="2"
+              android:versionName="1.1.0">
 
               <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
 
@@ -67,7 +67,7 @@ jobs:
                   android:label="GATE CS"
                   android:icon="@mipmap/ic_launcher"
                   android:roundIcon="@mipmap/ic_launcher_round"
-                  android:allowBackup="true"
+                  android:allowBackup="false"
                   android:usesCleartextTraffic="false"
                   android:theme="@android:style/Theme.Material.NoActionBar">
 
@@ -106,7 +106,7 @@ jobs:
           import android.webkit.WebViewClient;
 
           public class MainActivity extends Activity {
-              private static final String APP_URL = "https://gate-progress.vercel.app/";
+              private static final String APP_URL = "https://gate-progress.vercel.app/?source=android-app";
               private static final String APP_HOST = "gate-progress.vercel.app";
               private static final int FILE_CHOOSER_CODE = 1001;
 
@@ -128,10 +128,11 @@ jobs:
                   settings.setJavaScriptEnabled(true);
                   settings.setDomStorageEnabled(true);
                   settings.setDatabaseEnabled(true);
-                  settings.setAllowFileAccess(true);
+                  settings.setAllowFileAccess(false);
                   settings.setLoadWithOverviewMode(true);
                   settings.setUseWideViewPort(true);
                   settings.setSupportZoom(false);
+                  settings.setUserAgentString(settings.getUserAgentString() + " GateCSApp/1.0");
                   settings.setCacheMode(isOnline() ? WebSettings.LOAD_DEFAULT : WebSettings.LOAD_CACHE_ELSE_NETWORK);
 
                   webView.setWebViewClient(new WebViewClient() {

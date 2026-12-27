@@ -50,6 +50,25 @@ export function findApkAssetUrl(releasePayload: unknown): string | null {
   return null;
 }
 
+export function isInstalledAppContext(params: {
+  isStandalone: boolean;
+  userAgent: string;
+  referrer: string;
+  search: string;
+  storedNativeFlag?: boolean;
+}): boolean {
+  if (params.isStandalone || params.storedNativeFlag) return true;
+  if (/gatecsapp/i.test(params.userAgent)) return true;
+  if (params.referrer.startsWith('android-app://')) return true;
+  try {
+    const sp = new URLSearchParams(params.search);
+    if (sp.get('source') === 'android-app' || sp.get('app') === 'android') {
+      return true;
+    }
+  } catch {}
+  return false;
+}
+
 export function getInstallActionLabel(
   isInstallable: boolean,
   isIOS: boolean,
