@@ -50,6 +50,7 @@ import {
   ResetConfirmModal,
   SourceVerificationModal,
 } from './components/Modals';
+import { UpdatePopup } from './components/UpdateBanner';
 
 const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string; icon: typeof LayoutDashboard }[] = [
   { id: 'dashboard', label: 'Dashboard', shortLabel: 'Home', icon: LayoutDashboard },
@@ -70,7 +71,12 @@ export default function App() {
 
   const [state, setState] = useState<PersistedState>(() => loadPersistedState());
   const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
-  const [searchSeed, setSearchSeed] = useState<{ tab: NavTab; query: string; nonce: number } | null>(null);
+  const [searchSeed, setSearchSeed] = useState<{
+    tab: NavTab;
+    query: string;
+    subTab?: 'syllabus' | 'blueprint';
+    nonce: number;
+  } | null>(null);
 
   const [isDark, setIsDark] = useState<boolean>(() =>
     typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
@@ -325,11 +331,11 @@ export default function App() {
     }
   };
 
-  const handleNavigate = (tab: NavTab, query?: string) => {
+  const handleNavigate = (tab: NavTab, query?: string, subTab?: 'syllabus' | 'blueprint') => {
     setActiveTab(tab);
     setShowMobileDrawer(false);
-    if (query) {
-      setSearchSeed({ tab, query, nonce: Date.now() });
+    if (query || subTab) {
+      setSearchSeed({ tab, query: query ?? '', subTab, nonce: Date.now() });
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -603,6 +609,7 @@ export default function App() {
               topicNotes={state.topicNotes}
               syllabusNotes={state.syllabusNotes}
               initialQuery={searchSeed?.tab === 'blueprint' ? searchSeed.query : ''}
+              initialSubTab={searchSeed?.tab === 'blueprint' && searchSeed.subTab ? searchSeed.subTab : 'syllabus'}
               onToggleComplete={handleToggleTopic}
               onToggleSyllabusItem={handleToggleSyllabusItem}
               onToggleBookmark={(id) =>
@@ -729,6 +736,7 @@ export default function App() {
         onNavigate={handleNavigate}
       />
       <OfflineIndicator />
+      <UpdatePopup />
 
       {toast && (
         <div

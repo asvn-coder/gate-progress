@@ -9,6 +9,7 @@ import { buildTemplatePaperDataset, computeTwoPaperDeduplication } from './branc
 import { parseImportedProgressJson, updateStreakOnCompletion } from './storage';
 import { buildYouTubeQueryText, buildYouTubeSearchUrl } from './youtube';
 import { detectInstallEnvironment, findApkAssetUrl, isInstalledAppContext } from './pwa';
+import { isNewerVersion } from './appVersion';
 
 const meta: GateMeta = JSON.parse(fs.readFileSync(path.resolve('public/data/gate2027_meta.json'), 'utf8'));
 const csData: PaperDataset = JSON.parse(fs.readFileSync(path.resolve('public/data/papers/cs.json'), 'utf8'));
@@ -239,4 +240,11 @@ test('computeSyllabusProgress aggregates section and overall CS syllabus complet
   assert.equal(sp.sections.length, 10);
   assert.equal(sp.sections[0].done, 2);
   assert.ok(sp.pct >= 1);
+});
+
+test('isNewerVersion accurately compares release versions for in-app updates', () => {
+  assert.equal(isNewerVersion('1.2.1', '1.2.0'), true);
+  assert.equal(isNewerVersion('v1.3.0', '1.2.9'), true);
+  assert.equal(isNewerVersion('1.2.0', '1.2.0'), false);
+  assert.equal(isNewerVersion('1.1.9', '1.2.0'), false);
 });

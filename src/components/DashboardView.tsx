@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowRight, Calendar, ExternalLink, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, ArrowRight, BookOpen, Calendar, ExternalLink, Flame, ShieldCheck } from 'lucide-react';
 import type { GateMeta, NavTab, OfficialSyllabusData, PaperDataset, PaperMeta } from '../types';
 import { computeSyllabusProgress, type ProgressStats } from '../utils/progress';
 import { computeDaysLeft } from '../utils/scheduler';
@@ -16,7 +16,7 @@ interface DashboardViewProps {
   stats: ProgressStats;
   targetDateIso: string;
   streakDays: number;
-  onNavigate: (tab: NavTab) => void;
+  onNavigate: (tab: NavTab, query?: string, subTab?: 'syllabus' | 'blueprint') => void;
   onOpenVerification: () => void;
 }
 
@@ -40,7 +40,7 @@ export function DashboardView({
 
   return (
     <div className="space-y-5">
-      {/* Compact Top Banner: Paper Identity + Days Left + Primary CTA */}
+      {/* Compact Header: Paper + Days Left + Study Plan CTA */}
       <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 print-card">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="min-w-0 space-y-1">
@@ -48,7 +48,7 @@ export function DashboardView({
               {primaryPaper.code} — {primaryPaper.name}
             </h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              {primaryPaper.markSplit.label} · {meta.organizingInstitute}
+              {primaryPaper.markSplit.label}
               {secondaryPaper ? ` · 2nd Paper: ${secondaryPaper.code}` : ''}
             </p>
           </div>
@@ -73,6 +73,24 @@ export function DashboardView({
           </div>
         </div>
 
+        {/* High-Priority Overall Progress Bar */}
+        <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+              Overall Exam Readiness (GA 15% + Technical 85%)
+            </span>
+            <span className="font-mono text-sm font-bold text-[#0F4C81] dark:text-blue-400 tabular-nums">
+              {stats.overallReadinessPct}%
+            </span>
+          </div>
+          <div className="h-3 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div
+              className="h-full rounded-full bg-[#0F4C81] dark:bg-blue-500 progress-bar-fill"
+              style={{ transform: `scaleX(${stats.overallReadinessPct / 100})` }}
+            />
+          </div>
+        </div>
+
         {dedup.notes.length > 0 && (
           <div className="mt-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 px-3 py-2 text-xs text-slate-700 dark:text-slate-300">
             <strong className="font-semibold">2-Paper Overlap ({primaryPaper.code} + {secondaryPaper?.code}):</strong>{' '}
@@ -81,17 +99,17 @@ export function DashboardView({
         )}
       </section>
 
-      {/* Progress Rings: Front & Center (2x2 on mobile, 4-col on desktop) */}
-      <section aria-label="Readiness overview" className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+      {/* Priority Progress Rings (2x2 mobile, 4-col desktop) */}
+      <section aria-label="Progress summary" className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         <ProgressRing
           value={stats.overallReadinessPct}
           label="Overall Progress"
-          subtitle="GA 15% + Subject 85%"
+          subtitle="Weighted readiness"
           colorClass="stroke-[#0F4C81] dark:stroke-blue-400"
         />
         <ProgressRing
           value={syllabusProgress ? syllabusProgress.pct : stats.overallTopicsPct}
-          label={syllabusProgress ? 'Syllabus Done' : 'Core Topics'}
+          label="Full Syllabus"
           subtitle={
             syllabusProgress
               ? `${syllabusProgress.done}/${syllabusProgress.total} topics`
@@ -100,43 +118,44 @@ export function DashboardView({
           colorClass="stroke-teal-600 dark:stroke-teal-400"
         />
         <ProgressRing
+          value={stats.mustDoPct}
+          label="Repeated Topics"
+          subtitle={`${stats.mustDoDone}/${stats.mustDoTotal} must-do`}
+          colorClass="stroke-red-600 dark:stroke-red-400"
+        />
+        <ProgressRing
           value={stats.gaPct}
           label="General Aptitude"
           subtitle={`${stats.gaDone}/${stats.gaTotal} · 15 marks`}
           colorClass="stroke-emerald-600 dark:stroke-emerald-400"
         />
-        <ProgressRing
-          value={stats.mustDoPct}
-          label="Must-Do (L1 & 8/8)"
-          subtitle={`${stats.mustDoDone}/${stats.mustDoTotal} done`}
-          colorClass="stroke-red-600 dark:stroke-red-400"
-        />
       </section>
 
-      {/* Live Official Syllabus Progress (Section-wise with Marks Weightage) */}
+      {/* Section 1: Full Official Syllabus Progress (with Marks Weightage) */}
       {syllabusProgress && (
         <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 print-card">
           <div className="flex items-center justify-between gap-3 mb-3">
-            <div>
-              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                GATE CS Syllabus Progress
+            <div className="min-w-0">
+              <h2 className="inline-flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-100">
+                <BookOpen className="h-4 w-4 text-[#0F4C81] dark:text-blue-400 shrink-0" aria-hidden="true" />
+                <span>Full Official Syllabus Progress</span>
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
-                {syllabusProgress.done} of {syllabusProgress.total} topics completed · {syllabusProgress.pct}%
+                {syllabusProgress.done} of {syllabusProgress.total} topics completed · {syllabusProgress.pct}% · Marks weightage shown per subject
               </p>
             </div>
             <button
               type="button"
-              onClick={() => onNavigate('blueprint')}
-              className="text-xs font-medium text-[#0F4C81] dark:text-blue-400 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+              onClick={() => onNavigate('blueprint', undefined, 'syllabus')}
+              className="text-xs font-semibold text-[#0F4C81] dark:text-blue-400 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Update checklist
+              Open Syllabus
             </button>
           </div>
 
           <div className="h-2.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-4">
             <div
-              className="h-full rounded-full bg-[#0F4C81] dark:bg-blue-500 progress-bar-fill"
+              className="h-full rounded-full bg-teal-600 dark:bg-teal-400 progress-bar-fill"
               style={{ transform: `scaleX(${syllabusProgress.pct / 100})` }}
             />
           </div>
@@ -165,24 +184,24 @@ export function DashboardView({
         </section>
       )}
 
-      {/* Subject-wise PYQ Blueprint Completion Bars */}
+      {/* Section 2: Repeated & Important Topics Progress (PYQ) */}
       <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 print-card">
         <div className="flex items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-              Topic Blueprint Progress ({primaryPaper.code})
+          <div className="min-w-0">
+            <h2 className="inline-flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-100">
+              <Flame className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" aria-hidden="true" />
+              <span>Repeated &amp; Important Topics ({primaryPaper.code})</span>
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
-              {stats.activeDone} of {stats.activeTotal} active PYQ subtopics completed
-              {stats.retiredCount > 0 ? ` (${stats.retiredCount} retired excluded)` : ''}
+              {stats.activeDone} of {stats.activeTotal} high-value PYQ topics completed · {stats.overallTopicsPct}%
             </p>
           </div>
           <button
             type="button"
-            onClick={() => onNavigate('blueprint')}
-            className="text-xs font-medium text-[#0F4C81] dark:text-blue-400 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+            onClick={() => onNavigate('blueprint', undefined, 'blueprint')}
+            className="text-xs font-semibold text-[#0F4C81] dark:text-blue-400 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Open blueprint
+            Open Repeated
           </button>
         </div>
 
@@ -202,18 +221,18 @@ export function DashboardView({
                 />
               </div>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                Must-do: {sub.mustDoDone}/{sub.mustDoTotal}
-                {sub.avgChance > 0 ? ` · Avg chance ${sub.avgChance}%` : ''}
+                Most Repeated: {sub.mustDoDone}/{sub.mustDoTotal}
+                {sub.avgChance > 0 ? ` · ${sub.avgChance}% avg chance` : ''}
               </p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Priority & Momentum Charts */}
+      {/* Priority & Momentum Analytics */}
       <AnalyticsCharts dataset={dataset} stats={stats} />
 
-      {/* Exam Pattern & Shift Schedule (Compact, secondary below progress) */}
+      {/* Exam Pattern & Schedule (Cleanly tucked below progress) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 print-card space-y-3">
           <div className="flex items-center justify-between gap-2">
@@ -244,7 +263,7 @@ export function DashboardView({
           <p className="inline-flex items-start gap-1.5 text-xs font-medium text-amber-800 dark:text-amber-300 leading-relaxed">
             <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5" aria-hidden="true" />
             <span>
-              Negative Marking: MCQ only ({meta.pattern.negativeMarking.mcq1Mark} / {meta.pattern.negativeMarking.mcq2Mark}); MSQ &amp; NAT = 0 (no partial credit in MSQ)
+              Negative Marking: MCQ only ({meta.pattern.negativeMarking.mcq1Mark} / {meta.pattern.negativeMarking.mcq2Mark}); MSQ &amp; NAT = 0 (no partial credit)
             </span>
           </p>
 

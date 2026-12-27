@@ -55,8 +55,8 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android"
               package="com.gatecs.app"
-              android:versionCode="2"
-              android:versionName="1.1.0">
+              android:versionCode="3"
+              android:versionName="1.2.0">
 
               <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
 
@@ -98,6 +98,7 @@ jobs:
           import android.os.Bundle;
           import android.view.Window;
           import android.webkit.DownloadListener;
+          import android.webkit.JavascriptInterface;
           import android.webkit.ValueCallback;
           import android.webkit.WebChromeClient;
           import android.webkit.WebResourceRequest;
@@ -134,6 +135,21 @@ jobs:
                   settings.setSupportZoom(false);
                   settings.setUserAgentString(settings.getUserAgentString() + " GateCSApp/1.0");
                   settings.setCacheMode(isOnline() ? WebSettings.LOAD_DEFAULT : WebSettings.LOAD_CACHE_ELSE_NETWORK);
+
+                  webView.addJavascriptInterface(new Object() {
+                      @JavascriptInterface
+                      public void reloadFresh() {
+                          runOnUiThread(new Runnable() {
+                              @Override
+                              public void run() {
+                                  if (webView != null) {
+                                      webView.clearCache(false);
+                                      webView.loadUrl(APP_URL + "&r=" + System.currentTimeMillis());
+                                  }
+                              }
+                          });
+                      }
+                  }, "AndroidApp");
 
                   webView.setWebViewClient(new WebViewClient() {
                       @Override

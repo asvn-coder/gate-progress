@@ -43,9 +43,6 @@ export function OfficialSyllabusPanel({
   const [showWeightageChart, setShowWeightageChart] = useState(true);
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
     'sec-1': true,
-    'sec-2': true,
-    'sec-3': true,
-    'sec-10': true,
   });
   const [openNoteId, setOpenNoteId] = useState<string | null>(null);
 
@@ -233,15 +230,11 @@ export function OfficialSyllabusPanel({
       <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 print-card">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400">
-              <span className="whitespace-nowrap">{syllabusData.organizingInstitute}</span>
-              <span className="whitespace-nowrap"><span aria-hidden="true">· </span>{syllabusData.exam} Official CS Syllabus</span>
-              <span className="whitespace-nowrap"><span aria-hidden="true">· </span>{syllabusData.sections.length} Technical Sections</span>
-              <span className="whitespace-nowrap"><span aria-hidden="true">· </span>{overallStats.changedSections} Rewritten/Trimmed in 2027</span>
-              <span className="whitespace-nowrap"><span aria-hidden="true">· </span>{overallStats.totalTeachers} Teacher Picks (5+ / subject)</span>
-            </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-              {syllabusData.note}
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+              Full Official Syllabus · {syllabusData.sections.length} Sections (100 Marks)
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Har subject ke marks weightage aur {overallStats.totalTeachers}+ best scratch-to-advanced YouTube channels neeche diye gaye hain.
             </p>
           </div>
 
@@ -534,10 +527,10 @@ export function OfficialSyllabusPanel({
                         <div className="flex items-center justify-between gap-2">
                           <h4 className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
                             <Users className="h-3.5 w-3.5 text-[#0F4C81] dark:text-blue-400" aria-hidden="true" />
-                            Recommended Teachers ({origSec.teachers.length})
+                            Best YouTube Channels — Start from Scratch ({origSec.teachers.length})
                           </h4>
                           <span className="text-[11px] text-slate-400 dark:text-slate-500 hidden sm:inline">
-                            Click any teacher for YouTube playlist search
+                            Tap channel for full playlist search
                           </span>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
