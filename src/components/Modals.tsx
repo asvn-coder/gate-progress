@@ -56,7 +56,7 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
         aria-label="Install GATE 2027 Prep Hub app"
       >
         <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span>{isIOS ? 'Install on iOS' : 'Install App'}</span>
+        <span>{compact ? 'Install' : isIOS ? 'Install on iOS' : 'Install App'}</span>
       </button>
 
       {showGuide && (
@@ -153,6 +153,125 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
               type="button"
               onClick={() => setShowGuide(false)}
               className="mt-5 w-full rounded-lg bg-slate-900 dark:bg-slate-100 py-2 text-sm font-medium text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-white transition-colors cursor-pointer"
+            >
+              Got it
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+export function MobileInstallBanner() {
+  const { isInstalled, isInstallable, isIOS, install } = usePWAInstall();
+  const [dismissed, setDismissed] = useState(() => {
+    try {
+      return sessionStorage.getItem('gate2027_install_banner_dismissed') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [showGuide, setShowGuide] = useState(false);
+
+  if (isInstalled || dismissed) return null;
+
+  const handleDismiss = () => {
+    setDismissed(true);
+    try {
+      sessionStorage.setItem('gate2027_install_banner_dismissed', '1');
+    } catch {}
+  };
+
+  const handleAction = async () => {
+    if (isInstallable) {
+      await install();
+    } else {
+      setShowGuide(true);
+    }
+  };
+
+  return (
+    <>
+      <div className="lg:hidden bg-blue-50 dark:bg-blue-950/40 border-b border-blue-200/80 dark:border-blue-900/60 px-4 py-2.5 flex items-center justify-between gap-2.5 no-print">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <Smartphone className="h-4 w-4 text-[#0F4C81] dark:text-blue-400 shrink-0" aria-hidden="true" />
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
+              Download GATE 27 App
+            </p>
+            <p className="text-[11px] text-slate-600 dark:text-slate-400 truncate">
+              {isInstallable
+                ? '1-tap install · works offline'
+                : isIOS
+                  ? 'Add to iPhone Home Screen'
+                  : 'Install on phone · offline ready'}
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={handleAction}
+            className="inline-flex items-center gap-1 rounded-lg bg-[#0F4C81] dark:bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap cursor-pointer"
+          >
+            <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            {isInstallable ? 'Install' : 'How to Install'}
+          </button>
+          <button
+            type="button"
+            onClick={handleDismiss}
+            className="p-1 rounded-md text-slate-500 hover:bg-blue-100 dark:hover:bg-blue-900/40 cursor-pointer"
+            aria-label="Dismiss install banner"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      {showGuide && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="mobile-install-guide-title"
+          onClick={() => setShowGuide(false)}
+        >
+          <div
+            className="w-full max-w-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-xl space-y-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <h2 id="mobile-install-guide-title" className="text-base font-semibold text-slate-900 dark:text-slate-100">
+                Mobile par Install kaise karein
+              </h2>
+              <button
+                type="button"
+                onClick={() => setShowGuide(false)}
+                className="p-1 rounded-md text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                aria-label="Close mobile install guide"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p>
+                <strong>Android (Chrome):</strong> Upar right mein <strong>3 dots (⋮)</strong> tap karo →{' '}
+                <strong>&ldquo;Install app&rdquo;</strong> ya <strong>&ldquo;Add to Home screen&rdquo;</strong> choose karo. App phone mein icon ke saath download ho jayegi.
+              </p>
+              <p>
+                <strong>iPhone / iPad (Safari):</strong> Neeche{' '}
+                <Share className="h-3.5 w-3.5 inline text-blue-600 dark:text-blue-400" aria-hidden="true" />{' '}
+                <strong>Share</strong> icon tap karo → <strong>&ldquo;Add to Home Screen&rdquo;</strong> → <strong>Add</strong>.
+              </p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+                Note: Agar aap ye link WhatsApp/Instagram in-app browser mein khole ho, to pehle <strong>Open in Chrome / Safari</strong> karo.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowGuide(false)}
+              className="w-full rounded-lg bg-[#0F4C81] dark:bg-blue-600 py-2 text-xs font-semibold text-white cursor-pointer"
             >
               Got it
             </button>

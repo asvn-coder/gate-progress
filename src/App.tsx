@@ -44,6 +44,7 @@ import { ArchiveView } from './components/ArchiveView';
 import { CareerHubView } from './components/CareerHubView';
 import {
   GlobalSearchModal,
+  MobileInstallBanner,
   OfflineIndicator,
   PWAInstallButton,
   ResetConfirmModal,
@@ -530,18 +531,22 @@ export default function App() {
               <Menu className="h-5 w-5" />
             </button>
             <span className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
-              <span className="lg:hidden">GATE 27 · </span>
-              {primaryPaper.code}
-              <span className="text-slate-400 font-normal mx-1.5">/</span>
-              {NAV_ITEMS.find((n) => n.id === activeTab)?.label}
+              <span className="sm:hidden">{primaryPaper.code}</span>
+              <span className="hidden sm:inline lg:hidden">GATE 27 · {primaryPaper.code}</span>
+              <span className="hidden lg:inline">{primaryPaper.code}</span>
+              <span className="hidden sm:inline text-slate-400 font-normal mx-1.5">/</span>
+              <span className="hidden sm:inline">{NAV_ITEMS.find((n) => n.id === activeTab)?.label}</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div className="lg:hidden">
+              <PWAInstallButton compact />
+            </div>
             <button
               type="button"
               onClick={() => setShowSearchModal(true)}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-3 py-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-2.5 sm:px-3 py-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 whitespace-nowrap shrink-0 cursor-pointer"
               aria-label="Open global search"
             >
               <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -560,6 +565,8 @@ export default function App() {
             </button>
           </div>
         </header>
+
+        <MobileInstallBanner />
 
         {/* Main Content Viewport */}
         <main className="flex-1 w-full max-w-[1280px] mx-auto px-4 lg:px-8 py-6 pb-24 lg:pb-10">
